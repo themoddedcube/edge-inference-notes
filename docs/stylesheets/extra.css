@@ -236,4 +236,11 @@
 .md-typeset th .katex,
 .md-typeset th .arithmatex { text-transform: none; }
 .md-typeset div.arithmatex { margin: .8em 0; }
-.md-typeset .katex-display { margin: .4em 0; }
+.md-typeset .katex-display { margin: .4em 0; overflow-x: auto; overflow-y: hidden; }
+
+/* Phones: Material lets tables bleed .8rem past the text column, so keep the text column's
+   own .8rem side margins (the auto margins above would remove them). */
+@media screen and (max-width: 44.9375em) {
+  .md-grid { padding-left: 0; padding-right: 0; }
+  .md-content__inner { margin-left: .8rem; margin-right: .8rem; }
+}

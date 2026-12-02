@@ -45,10 +45,14 @@ in the Physical AI Inference series.)
 ??? info "Derivation: the spec compute figures"
     NVIDIA publishes 2,070 TFLOPS for sparse FP4 only. Halving for each precision step and
     again to remove 2:4 sparsity gives the dense values used here:
+
     $$
-    P_{\text{FP8}} = \frac{2070}{2 \cdot 2} \approx 518 \text{ TFLOPS}, \qquad
-    P_{\text{BF16}} = \frac{2070}{2 \cdot 2 \cdot 2} \approx 259 \text{ TFLOPS}
+    \begin{aligned}
+    P_{\text{FP8}} &= \frac{2070}{2 \cdot 2} \approx 518 \text{ TFLOPS} \\
+    P_{\text{BF16}} &= \frac{2070}{2 \cdot 2 \cdot 2} \approx 259 \text{ TFLOPS}
+    \end{aligned}
     $$
+
     These are derived, not published, so the fractions in Figure 1 depend on them.
 
 ## 2. Memory bandwidth
@@ -128,10 +132,14 @@ bytes when $N$ is small, so $I \approx N$ in BF16 (and $2N$ in FP8).
 ??? info "Derivation: intensity of a linear layer"
     With activations $X \in \mathbb{R}^{N \times D}$, weights $W \in \mathbb{R}^{D \times F}$
     and 2 bytes per element:
+
     $$
-    I = \frac{2NDF}{2ND + 2DF + 2NF} \approx \frac{2NDF}{2DF} = N
-    \quad \text{when } N \ll D, F.
+    \begin{aligned}
+    I &= \frac{2NDF}{2ND + 2DF + 2NF} \\
+      &\approx \frac{2NDF}{2DF} = N \quad \text{when } N \ll D, F
+    \end{aligned}
     $$
+
     FP8 weights take 1 byte each, which doubles $I$.
 
 - **One token at a time** ($N = 1$) reaches about 0.24 TFLOPS from DRAM, 0.2% of the

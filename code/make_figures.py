@@ -33,7 +33,7 @@ plt.rcParams.update({
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
     "xtick.major.size": 0, "ytick.major.size": 0,
     "axes.axisbelow": True, "savefig.bbox": "tight", "savefig.pad_inches": 0.08,
-    "legend.frameon": False, "svg.fonttype": "none",
+    "legend.frameon": False, "svg.fonttype": "path",
 })
 
 # Spec values (NVIDIA): 273 GB/s LPDDR5X and 2,070 TFLOPS sparse FP4.
@@ -73,12 +73,10 @@ def fig_share_of_spec():
         share = 100 * meas / spec
         ax.barh(yi, 100, color=GRID, height=0.55)
         ax.barh(yi, share, color=color, height=0.55)
-        ax.text(share + 1.5, yi, f"{share:.0f}%", va="center", fontsize=10, fontweight="bold")
-        ax.text(share + 10, yi, f"{meas:,.0f} of {spec:,.0f} {unit}", va="center",
-                fontsize=9, color=MUTED)
+        ax.text(share + 1.5, yi, f"{share:.0f}%", va="center", fontsize=10.5, fontweight="bold")
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in rows], color=INK)
-    ax.set_xlim(0, 140)
+    ax.set_xlim(0, 112)
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xticklabels(["0", "25", "50", "75", "100%"])
     ax.set_xlabel("Measured, as a share of the spec value")
