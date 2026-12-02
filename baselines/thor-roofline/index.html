@@ -1,0 +1,994 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Measured notes on robot-model inference on edge hardware">
+      
+      
+      
+        <link rel="canonical" href="https://themoddedcube.github.io/edge-inference-notes/baselines/thor-roofline/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Thor's roofline, measured - Edge Inference Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#thors-roofline-measured" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Edge Inference Notes" class="md-header__button md-logo" aria-label="Edge Inference Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Edge Inference Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Thor's roofline, measured
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/themoddedcube/edge-inference-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    themoddedcube/edge-inference-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Edge Inference Notes" class="md-nav__button md-logo" aria-label="Edge Inference Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Edge Inference Notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/themoddedcube/edge-inference-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    themoddedcube/edge-inference-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Baselines
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Baselines
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Thor's roofline, measured
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thor's roofline, measured
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#foreword" class="md-nav__link">
+    <span class="md-ellipsis">
+      Foreword
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-spec-against-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Spec against measured
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Spec against measured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 The setup
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-what-the-board-delivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 What the board delivers
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-memory-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Memory bandwidth
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Memory bandwidth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-two-paths-to-the-sms" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Two paths to the SMs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-working-set-sweep" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 The working-set sweep
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-compute-throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Compute throughput
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-measured-roofline" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. The measured roofline
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The measured roofline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-ridge-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Ridge points
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-in-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 In tokens
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-it-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. What it means
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Data and code
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#foreword" class="md-nav__link">
+    <span class="md-ellipsis">
+      Foreword
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-spec-against-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Spec against measured
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Spec against measured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 The setup
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-what-the-board-delivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 What the board delivers
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-memory-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Memory bandwidth
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Memory bandwidth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-two-paths-to-the-sms" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Two paths to the SMs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-working-set-sweep" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 The working-set sweep
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-compute-throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Compute throughput
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-measured-roofline" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. The measured roofline
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The measured roofline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-ridge-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Ridge points
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-in-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 In tokens
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-it-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. What it means
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Data and code
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="thors-roofline-measured">Thor's roofline, measured</h1>
+<h2 id="foreword">Foreword</h2>
+<p>A roofline model needs two numbers per chip: peak compute and memory bandwidth. Most
+analyses of the Jetson AGX Thor use NVIDIA's specification values for both. This note
+measures them on a Thor developer kit instead and redraws the roofline from the
+measurements. The result changes where the memory-bound region ends.
+(For the roofline model itself, see
+<a href="https://rhuangx.github.io/Physical-AI-Inference/gpu-fundamentals/roofline-batch-1.html">Roofline at Batch Size 1</a>
+in the Physical AI Inference series.)</p>
+<div class="admonition note">
+<p class="admonition-title">Evidence level</p>
+<p>All measured numbers come from one day of runs (2026-12-01), each point the median of
+at least 100 timed samples. They have not yet been repeated on a second day, so treat
+them as preliminary. This page will be updated as results are confirmed.</p>
+</div>
+<h2 id="1-spec-against-measured">1. Spec against measured</h2>
+<h3 id="11-the-setup">1.1 The setup</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board</td>
+<td>Jetson AGX Thor Developer Kit, 128 GB LPDDR5X</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>JetPack 7.2.2 (L4T R39.2.2), CUDA 13.2, <code>nvcr.io/nvidia/pytorch:26.05-py3</code></td>
+</tr>
+<tr>
+<td>Power mode</td>
+<td>MAXN with <code>jetson_clocks</code> (20 SMs)</td>
+</tr>
+<tr>
+<td>Bandwidth test</td>
+<td>Copy and triad kernels over working sets from 1 MiB to 4 GiB</td>
+</tr>
+<tr>
+<td>Compute test</td>
+<td>Square GEMMs, <span class="arithmatex">\(n\)</span> = 1,024 to 16,384, BF16 and FP8 (e4m3) through PyTorch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-what-the-board-delivers">1.2 What the board delivers</h3>
+<figure>
+<p><img alt="Measured bandwidth and GEMM throughput as a share of spec" src="../../assets/figures/thor-share-of-spec.svg" />
+  </p>
+<figcaption>Figure 1. Thor delivers most of its memory bandwidth but well under half of
+  its compute.</figcaption>
+</figure>
+<ul>
+<li><strong>Bandwidth is close to spec.</strong> Large working sets sustain 242 GB/s, 88% of the
+  273 GB/s specification.</li>
+<li><strong>Compute is not.</strong> Sustained dense GEMM reaches 111 TFLOPS in BF16 and 209 in FP8,
+  about 40% of the spec values.</li>
+<li><strong>The two shortfalls differ.</strong> FP8 hits the board's over-current limits. BF16 at
+  <span class="arithmatex">\(n\)</span> = 8,192 does not, and the cause of its gap is still open.</li>
+</ul>
+<details class="info">
+<summary>Derivation: the spec compute figures</summary>
+<p>NVIDIA publishes 2,070 TFLOPS for sparse FP4 only. Halving for each precision step and
+again to remove 2:4 sparsity gives the dense values used here:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+P_{\text{FP8}} &amp;= \frac{2070}{2 \cdot 2} \approx 518 \text{ TFLOPS} \\
+P_{\text{BF16}} &amp;= \frac{2070}{2 \cdot 2 \cdot 2} \approx 259 \text{ TFLOPS}
+\end{aligned}
+\]</div>
+<p>These are derived, not published, so the fractions in Figure 1 depend on them.</p>
+</details>
+<h2 id="2-memory-bandwidth">2. Memory bandwidth</h2>
+<h3 id="21-two-paths-to-the-sms">2.1 Two paths to the SMs</h3>
+<figure>
+<p><img alt="Diagram of DRAM, L2 and the SMs with measured bandwidth on each link" src="../../assets/figures/thor-memory-path.svg" />
+  </p>
+<figcaption>Figure 2. Every byte a kernel uses reaches the SMs either from DRAM at
+  about 240 GB/s or, if it is already cached, from L2 at about 1,600 GB/s.</figcaption>
+</figure>
+<ul>
+<li><strong>Two roofs, not one.</strong> Which path the data takes sets the bandwidth slope of the
+  roofline in Section 4.</li>
+<li><strong>L2 is small.</strong> At 32 MiB it is about 1/4,000 of the 128 GB DRAM.</li>
+</ul>
+<h3 id="22-the-working-set-sweep">2.2 The working-set sweep</h3>
+<figure>
+<p><img alt="Copy and triad bandwidth against working-set size" src="../../assets/figures/thor-working-set.svg" />
+  </p>
+<figcaption>Figure 3. Data that fits in the 32 MiB L2 moves 4-7 times faster than
+  data that has to come from DRAM.</figcaption>
+</figure>
+<ul>
+<li><strong>The DRAM plateau.</strong> Above 128 MiB, copy holds 234-241 GB/s and triad 241-244 GB/s.</li>
+<li><strong>The L2 plateau.</strong> Working sets of 16-32 MiB run at 1,059-1,708 GB/s, 4.4-7.1 times
+  the DRAM rate. Smaller sets go higher still, partly because the L1 caches serve some of
+  the traffic.</li>
+<li><strong>The knee sits at the L2 size.</strong> At 64 MiB bandwidth has already halved, and at
+  128 MiB it has reached the DRAM plateau.</li>
+</ul>
+<h2 id="3-compute-throughput">3. Compute throughput</h2>
+<table>
+<thead>
+<tr>
+<th>Precision</th>
+<th>Sustained</th>
+<th>Share of spec</th>
+<th>What limits it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF16</td>
+<td>101-117 TFLOPS</td>
+<td>about 43%</td>
+<td>Not power at <span class="arithmatex">\(n\)</span> = 8,192; cause open</td>
+</tr>
+<tr>
+<td>FP8 (e4m3)</td>
+<td>193-215 TFLOPS</td>
+<td>about 40%</td>
+<td>GPU and board over-current protection</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>FP8 is power-limited.</strong> Its over-current counters fire hundreds of times per second,
+  and single GEMMs swing between about 180 and 300 TFLOPS.</li>
+<li><strong>BF16 is something else.</strong> At <span class="arithmatex">\(n\)</span> = 8,192 it draws about 89 W on the GPU rail with no
+  over-current events, yet holds at about 110 TFLOPS. The likely suspects are the
+  library's kernel choice or a per-SM rate below what the spec implies.</li>
+<li><strong>Bursts go higher.</strong> In early runs, single BF16 GEMMs at <span class="arithmatex">\(n\)</span> = 4,096 reached about
+  170 TFLOPS before the 100 W GPU limit pulled the sustained rate to about 125. Not yet
+  repeated.</li>
+</ul>
+<h2 id="4-the-measured-roofline">4. The measured roofline</h2>
+<h3 id="41-ridge-points">4.1 Ridge points</h3>
+<p>A kernel is compute-bound when its arithmetic intensity <span class="arithmatex">\(I\)</span> exceeds the hardware's ridge
+point <span class="arithmatex">\(I^* = P/B\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Roof</th>
+<th><span class="arithmatex">\(P\)</span></th>
+<th><span class="arithmatex">\(B\)</span></th>
+<th><span class="arithmatex">\(I^*\)</span> (FLOP/byte)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spec</td>
+<td>259 TFLOPS (BF16)</td>
+<td>273 GB/s</td>
+<td>about 950</td>
+</tr>
+<tr>
+<td>Measured, DRAM</td>
+<td>111 TFLOPS (BF16)</td>
+<td>242 GB/s</td>
+<td>about 460</td>
+</tr>
+<tr>
+<td>Measured, DRAM</td>
+<td>209 TFLOPS (FP8)</td>
+<td>242 GB/s</td>
+<td>about 860</td>
+</tr>
+<tr>
+<td>Measured, L2</td>
+<td>111 TFLOPS (BF16)</td>
+<td>1,606 GB/s</td>
+<td>about 70</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<p><img alt="Spec and measured rooflines for Thor" src="../../assets/figures/thor-roofline.svg" />
+  </p>
+<figcaption>Figure 4. Measured, a BF16 kernel on Thor needs about 460 FLOP per byte
+  from DRAM to become compute-bound, half the 950 the spec implies.</figcaption>
+</figure>
+<ul>
+<li><strong>The ridge halves.</strong> Compute falls much further below spec than bandwidth does, so
+  the measured ridge sits at about 460, not 950.</li>
+<li><strong>L2 moves it much lower.</strong> Served from L2, the ridge drops to about 70.</li>
+</ul>
+<h3 id="42-in-tokens">4.2 In tokens</h3>
+<p>For a linear layer applying one weight matrix to <span class="arithmatex">\(N\)</span> tokens, the weights dominate the
+bytes when <span class="arithmatex">\(N\)</span> is small, so <span class="arithmatex">\(I \approx N\)</span> in BF16 (and <span class="arithmatex">\(2N\)</span> in FP8).</p>
+<details class="info">
+<summary>Derivation: intensity of a linear layer</summary>
+<p>With activations <span class="arithmatex">\(X \in \mathbb{R}^{N \times D}\)</span>, weights <span class="arithmatex">\(W \in \mathbb{R}^{D \times F}\)</span>
+and 2 bytes per element:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+I &amp;= \frac{2NDF}{2ND + 2DF + 2NF} \\
+  &amp;\approx \frac{2NDF}{2DF} = N \quad \text{when } N \ll D, F
+\end{aligned}
+\]</div>
+<p>FP8 weights take 1 byte each, which doubles <span class="arithmatex">\(I\)</span>.</p>
+</details>
+<ul>
+<li><strong>One token at a time</strong> (<span class="arithmatex">\(N = 1\)</span>) reaches about 0.24 TFLOPS from DRAM, 0.2% of the
+  BF16 ceiling. Weight reads set the time.</li>
+<li><strong>About 460 tokens</strong> must share each weight read before BF16 becomes compute-bound
+  from DRAM. A long prompt or a large image can get there; one robot control step
+  usually cannot.</li>
+<li><strong>From L2, about 70 tokens</strong> are enough, but 32 MiB holds only a slice of a model.</li>
+</ul>
+<h2 id="5-what-it-means">5. What it means</h2>
+<ul>
+<li><strong>Use measured roofs, not spec.</strong> On Thor the spec overstates compute by more than 2x
+  and bandwidth by about 13%, which moves every ridge-point argument.</li>
+<li><strong>Batch-1 decoding is memory-bound either way.</strong> What changes is the middle: kernels
+  between about 460 and 950 FLOP per byte, such as large prefills, are compute-bound on
+  the real board even though the spec says they are memory-bound.</li>
+<li><strong>Next:</strong> repeat these runs on a second day, measure the 70, 90 and 120 W modes, and
+  test whether TensorRT or tuned cuBLASLt kernels close the BF16 gap.</li>
+</ul>
+<h2 id="data-and-code">Data and code</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw data</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/data/thor-roofline/bandwidth.csv"><code>bandwidth.csv</code></a>, <a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/data/thor-roofline/gemm.csv"><code>gemm.csv</code></a></td>
+</tr>
+<tr>
+<td>Measurement</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/code/bandwidth_sweep.cu"><code>bandwidth_sweep.cu</code></a>, <a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/code/gemm_ceiling.py"><code>gemm_ceiling.py</code></a></td>
+</tr>
+<tr>
+<td>Figures</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/code/make_figures.py"><code>make_figures.py</code></a></td>
+</tr>
+<tr>
+<td>Method</td>
+<td>Each point is the median of at least 100 samples over at least 5 s; bands in Figure 3 are the 1st-99th percentiles</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "navigation.expand", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
