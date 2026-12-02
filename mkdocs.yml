@@ -1,0 +1,40 @@
+site_name: Edge Inference Notes
+site_description: Measured notes on robot-model inference on edge hardware
+site_url: https://themoddedcube.github.io/edge-inference-notes/
+repo_url: https://github.com/themoddedcube/edge-inference-notes
+repo_name: edge-inference-notes
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: white
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Dark mode
+    - scheme: slate
+      primary: black
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Light mode
+
+markdown_extensions:
+  - tables
+  - footnotes
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Baselines:
+      - "Thor's roofline, measured": baselines/thor-roofline.md
