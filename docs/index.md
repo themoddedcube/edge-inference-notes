@@ -32,5 +32,5 @@ says how far the evidence goes: a single day's run, or repeated and confirmed.
 
 ECE undergrad @ UT Austin, class of 2028.
 
-- **Research**: Undergraduate Research Fellow @ Anthropic
+- **Intern**: Silicon Validation @ Qualcomm → Undergraduate Research Fellow @ Anthropic
 - **Building**: Co-founder of Longhorn Silicon, UT Austin's first student-led silicon team, leading architecture for an LLM decode-attention accelerator
