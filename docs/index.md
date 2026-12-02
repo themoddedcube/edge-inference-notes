@@ -12,9 +12,13 @@ says how far the evidence goes: a single day's run, or repeated and confirmed.
 
 ## Notes
 
+<div class="notes-table" markdown>
+
 | Section | Note | Summary |
 |---|---|---|
 | Baselines | [Thor's roofline, measured](baselines/thor-roofline.md) | DRAM and L2 bandwidth, GEMM throughput, and the ridge points they imply, against the spec |
+
+</div>
 
 ## Method
 
@@ -26,4 +30,7 @@ says how far the evidence goes: a single day's run, or repeated and confirmed.
 
 ## About
 
-Chaithu, Electrical and Computer Engineering, The University of Texas at Austin.
+ECE undergrad @ UT Austin, class of 2028.
+
+- **Research**: Undergraduate Research Fellow @ Anthropic
+- **Building**: Co-founder of Longhorn Silicon, UT Austin's first student-led silicon team, leading architecture for an LLM decode-attention accelerator

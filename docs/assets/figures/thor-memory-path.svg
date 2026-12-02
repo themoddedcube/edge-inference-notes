@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="466.31952pt" height="163.91952pt" viewBox="0 0 466.31952 163.91952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T16:35:33.268589</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 163.91952 
+L 466.31952 163.91952 
+L 466.31952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.403986 113.336132 
+L 114.911885 113.336132 
+Q 124.007875 113.336132 124.007875 104.371454 
+L 124.007875 50.583388 
+Q 124.007875 41.618711 114.911885 41.618711 
+L 19.403986 41.618711 
+Q 10.307995 41.618711 10.307995 50.583388 
+L 10.307995 104.371454 
+Q 10.307995 113.336132 19.403986 113.336132 
+z
+" clip-path="url(#pdb8d6b695c)" style="fill: #6250d6; fill-opacity: 0.121569; stroke: #6250d6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 187.679808 113.336132 
+L 278.639712 113.336132 
+Q 287.735702 113.336132 287.735702 104.371454 
+L 287.735702 50.583388 
+Q 287.735702 41.618711 278.639712 41.618711 
+L 187.679808 41.618711 
+Q 178.583818 41.618711 178.583818 50.583388 
+L 178.583818 104.371454 
+Q 178.583818 113.336132 187.679808 113.336132 
+z
+" clip-path="url(#pdb8d6b695c)" style="fill: #eda100; fill-opacity: 0.121569; stroke: #eda100; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 351.407635 113.336132 
+L 446.915534 113.336132 
+Q 456.011525 113.336132 456.011525 104.371454 
+L 456.011525 50.583388 
+Q 456.011525 41.618711 446.915534 41.618711 
+L 351.407635 41.618711 
+Q 342.311645 41.618711 342.311645 50.583388 
+L 342.311645 104.371454 
+Q 342.311645 113.336132 351.407635 113.336132 
+z
+" clip-path="url(#pdb8d6b695c)" style="fill: #e87ba4; fill-opacity: 0.121569; stroke: #e87ba4; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 128.281891 77.477421 
+Q 151.294785 77.477421 172.518825 77.477421 
+" clip-path="url(#pdb8d6b695c)" style="fill: none; stroke: #6250d6; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 167.718825 75.077421 
+L 172.518825 77.477421 
+L 167.718825 79.877421 
+z
+" clip-path="url(#pdb8d6b695c)" style="fill: #6250d6; stroke: #6250d6; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 292.009719 77.477421 
+Q 315.022613 77.477421 336.246652 77.477421 
+" clip-path="url(#pdb8d6b695c)" style="fill: none; stroke: #eda100; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 331.446652 75.077421 
+L 336.246652 77.477421 
+L 331.446652 79.877421 
+z
+" clip-path="url(#pdb8d6b695c)" style="fill: #eda100; stroke: #eda100; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="67.157935" y="69.333449" transform="rotate(-0 67.157935 69.333449)">DRAM</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="67.157935" y="95.589591" transform="rotate(-0 67.157935 95.589591)">128 GB LPDDR5X</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="233.15976" y="69.333449" transform="rotate(-0 233.15976 69.333449)">L2 cache</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="233.15976" y="95.589591" transform="rotate(-0 233.15976 95.589591)">32 MiB, shared</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="399.161585" y="69.333449" transform="rotate(-0 399.161585 69.333449)">20 SMs</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="399.161585" y="95.589591" transform="rotate(-0 399.161585 95.589591)">Tensor Cores</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="151.295846" y="26.368496" transform="rotate(-0 151.295846 26.368496)">242 GB/s</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="151.295846" y="138.044232" transform="rotate(-0 151.295846 138.044232)">spec 273</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="315.023674" y="26.368496" transform="rotate(-0 315.023674 26.368496)">1,606 GB/s</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="315.023674" y="138.044232" transform="rotate(-0 315.023674 138.044232)">6.6x DRAM</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdb8d6b695c">
+   <rect x="5.76" y="5.76" width="454.79952" height="152.39952"/>
+  </clipPath>
+ </defs>
+</svg>

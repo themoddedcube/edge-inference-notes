@@ -21,17 +21,19 @@ OUT = ROOT / "docs" / "assets" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # One style for every figure on the site.
-INK, MUTED, GRID = "#2b2b33", "#8a8a96", "#e6e6ec"
-DRAM_C, L2_C, FP8_C, SPEC_C = "#3b6fb6", "#e0803a", "#7d9fd3", "#b9b9c3"
+# Slate neutrals and a purple/amber/pink palette, matching the site theme.
+INK, MUTED, GRID = "#0f172a", "#64748b", "#e2e8f0"
+DRAM_C, L2_C, FP8_C, SPEC_C = "#6250d6", "#eda100", "#e87ba4", "#94a3b8"
 plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Inter", "Segoe UI", "Helvetica Neue", "Arial", "DejaVu Sans"],
-    "font.size": 10, "text.color": INK, "axes.labelcolor": INK,
-    "axes.edgecolor": MUTED, "xtick.color": INK, "ytick.color": INK,
-    "axes.spines.top": False, "axes.spines.right": False,
+    "font.size": 10, "text.color": INK, "axes.labelcolor": MUTED,
+    "axes.edgecolor": GRID, "xtick.color": MUTED, "ytick.color": MUTED,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
-    "axes.axisbelow": True, "savefig.dpi": 200, "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.08, "legend.frameon": False,
+    "xtick.major.size": 0, "ytick.major.size": 0,
+    "axes.axisbelow": True, "savefig.bbox": "tight", "savefig.pad_inches": 0.08,
+    "legend.frameon": False, "svg.fonttype": "none",
 })
 
 # Spec values (NVIDIA): 273 GB/s LPDDR5X and 2,070 TFLOPS sparse FP4.
@@ -69,13 +71,14 @@ def fig_share_of_spec():
     y = np.arange(len(rows))[::-1]
     for yi, (name, meas, spec, unit, color) in zip(y, rows):
         share = 100 * meas / spec
-        ax.barh(yi, 100, color=SPEC_C, alpha=0.35, height=0.55)
+        ax.barh(yi, 100, color=GRID, height=0.55)
         ax.barh(yi, share, color=color, height=0.55)
-        ax.text(share + 1.5, yi, f"{share:.0f}%   ({meas:,.0f} of {spec:,.0f} {unit})",
-                va="center", fontsize=9.5)
+        ax.text(share + 1.5, yi, f"{share:.0f}%", va="center", fontsize=10, fontweight="bold")
+        ax.text(share + 10, yi, f"{meas:,.0f} of {spec:,.0f} {unit}", va="center",
+                fontsize=9, color=MUTED)
     ax.set_yticks(y)
-    ax.set_yticklabels([r[0] for r in rows])
-    ax.set_xlim(0, 135)
+    ax.set_yticklabels([r[0] for r in rows], color=INK)
+    ax.set_xlim(0, 140)
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xticklabels(["0", "25", "50", "75", "100%"])
     ax.set_xlabel("Measured, as a share of the spec value")
@@ -83,6 +86,38 @@ def fig_share_of_spec():
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.spines["bottom"].set_bounds(0, 100)
+    return fig
+
+
+def fig_memory_path():
+    """Block diagram: the two paths a byte takes to the SMs, with measured rates."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+    fig, ax = plt.subplots(figsize=(6.4, 2.2), layout="constrained")
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 34)
+    ax.axis("off")
+
+    def box(x, w, title, sub, color):
+        ax.add_patch(FancyBboxPatch((x, 10), w, 16, boxstyle="round,pad=0,rounding_size=2",
+                                    fc=color + "1f", ec=color, lw=1.4))
+        ax.text(x + w / 2, 20.5, title, ha="center", va="center", fontsize=12,
+                fontweight="bold", color=INK)
+        ax.text(x + w / 2, 14.5, sub, ha="center", va="center", fontsize=9.5, color=MUTED)
+
+    box(1, 25, "DRAM", "128 GB LPDDR5X", DRAM_C)
+    box(38, 24, "L2 cache", "32 MiB, shared", L2_C)
+    box(74, 25, "20 SMs", "Tensor Cores", FP8_C)
+
+    def arrow(x0, x1, rate, note, color):
+        ax.add_patch(FancyArrowPatch((x0, 18), (x1, 18), arrowstyle="-|>", mutation_scale=12,
+                                     lw=1.6, color=color))
+        ax.text((x0 + x1) / 2, 30, rate, ha="center", va="center", fontsize=10.5,
+                fontweight="bold", color=INK)
+        ax.text((x0 + x1) / 2, 5, note, ha="center", va="center", fontsize=9, color=MUTED)
+
+    arrow(26.5, 37.5, f"{dram:.0f} GB/s", "spec 273", DRAM_C)
+    arrow(62.5, 73.5, f"{l2:,.0f} GB/s", f"{l2 / dram:.1f}x DRAM", L2_C)
     return fig
 
 
@@ -165,9 +200,10 @@ def fig_roofline():
 
 if __name__ == "__main__":
     figs = {
-        "thor-share-of-spec.png": fig_share_of_spec(),
-        "thor-working-set.png": fig_working_set(),
-        "thor-roofline.png": fig_roofline(),
+        "thor-share-of-spec.svg": fig_share_of_spec(),
+        "thor-memory-path.svg": fig_memory_path(),
+        "thor-working-set.svg": fig_working_set(),
+        "thor-roofline.svg": fig_roofline(),
     }
     for name, fig in figs.items():
         fig.savefig(OUT / name)

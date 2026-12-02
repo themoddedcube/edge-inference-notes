@@ -30,7 +30,7 @@ in the Physical AI Inference series.)
 ### 1.2 What the board delivers
 
 <figure markdown>
-  ![Measured bandwidth and GEMM throughput as a share of spec](../assets/figures/thor-share-of-spec.png)
+  ![Measured bandwidth and GEMM throughput as a share of spec](../assets/figures/thor-share-of-spec.svg)
   <figcaption>Figure 1. Thor delivers most of its memory bandwidth but well under half of
   its compute.</figcaption>
 </figure>
@@ -53,9 +53,23 @@ in the Physical AI Inference series.)
 
 ## 2. Memory bandwidth
 
+### 2.1 Two paths to the SMs
+
 <figure markdown>
-  ![Copy and triad bandwidth against working-set size](../assets/figures/thor-working-set.png)
-  <figcaption>Figure 2. Data that fits in the 32 MiB L2 moves 4-7 times faster than
+  ![Diagram of DRAM, L2 and the SMs with measured bandwidth on each link](../assets/figures/thor-memory-path.svg)
+  <figcaption>Figure 2. Every byte a kernel uses reaches the SMs either from DRAM at
+  about 240 GB/s or, if it is already cached, from L2 at about 1,600 GB/s.</figcaption>
+</figure>
+
+- **Two roofs, not one.** Which path the data takes sets the bandwidth slope of the
+  roofline in Section 4.
+- **L2 is small.** At 32 MiB it is about 1/4,000 of the 128 GB DRAM.
+
+### 2.2 The working-set sweep
+
+<figure markdown>
+  ![Copy and triad bandwidth against working-set size](../assets/figures/thor-working-set.svg)
+  <figcaption>Figure 3. Data that fits in the 32 MiB L2 moves 4-7 times faster than
   data that has to come from DRAM.</figcaption>
 </figure>
 
@@ -97,8 +111,8 @@ point $I^* = P/B$:
 | Measured, L2 | 111 TFLOPS (BF16) | 1,606 GB/s | about 70 |
 
 <figure markdown>
-  ![Spec and measured rooflines for Thor](../assets/figures/thor-roofline.png)
-  <figcaption>Figure 3. Measured, a BF16 kernel on Thor needs about 460 FLOP per byte
+  ![Spec and measured rooflines for Thor](../assets/figures/thor-roofline.svg)
+  <figcaption>Figure 4. Measured, a BF16 kernel on Thor needs about 460 FLOP per byte
   from DRAM to become compute-bound, half the 950 the spec implies.</figcaption>
 </figure>
 
@@ -144,4 +158,4 @@ bytes when $N$ is small, so $I \approx N$ in BF16 (and $2N$ in FP8).
 | Raw data | [`bandwidth.csv`](https://github.com/themoddedcube/edge-inference-notes/blob/main/data/thor-roofline/bandwidth.csv), [`gemm.csv`](https://github.com/themoddedcube/edge-inference-notes/blob/main/data/thor-roofline/gemm.csv) |
 | Measurement | [`bandwidth_sweep.cu`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/bandwidth_sweep.cu), [`gemm_ceiling.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/gemm_ceiling.py) |
 | Figures | [`make_figures.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/make_figures.py) |
-| Method | Each point is the median of at least 100 samples over at least 5 s; bands in Figure 2 are the 1st-99th percentiles |
+| Method | Each point is the median of at least 100 samples over at least 5 s; bands in Figure 3 are the 1st-99th percentiles |

@@ -14,21 +14,17 @@ theme:
   features:
     - navigation.sections
     - navigation.top
+    - navigation.instant
+    - navigation.tracking
+    - navigation.expand
     - toc.follow
+    - search.suggest
     - search.highlight
+    - content.code.copy
   palette:
-    - scheme: default
-      primary: white
-      accent: indigo
-      toggle:
-        icon: material/brightness-4
-        name: Dark mode
-    - scheme: slate
-      primary: black
-      accent: indigo
-      toggle:
-        icon: material/brightness-7
-        name: Light mode
+    scheme: default
+    primary: white
+    accent: custom               # indigo, set in extra.css
 
 markdown_extensions:
   - tables
@@ -41,7 +37,10 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - toc:
-      permalink: true
+      permalink: false
+
+extra:
+  generator: false
 
 extra_javascript:
   - javascripts/katex.js
