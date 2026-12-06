@@ -56,4 +56,4 @@ nav:
   - Baselines:
       - "Thor's roofline, measured": baselines/thor-roofline.md
   - Quantization:
-      - "4-bit weights and π0.5: what LIBERO can and can't tell you": quantization/pi05-weight-quant.md
+      - "4-bit weights on π0.5": quantization/pi05-weight-quant.md
