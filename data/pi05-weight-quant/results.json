@@ -1,0 +1,71 @@
+{
+ "bf16": {
+  "per_suite": {
+   "libero_spatial": 97.5,
+   "libero_object": 99.5,
+   "libero_goal": 96.5,
+   "libero_10": 95.5
+  },
+  "mean": 97.25
+ },
+ "fp8": {
+  "per_suite": {
+   "libero_spatial": 99.0,
+   "libero_object": 99.5,
+   "libero_goal": 94.5,
+   "libero_10": 91.0
+  },
+  "mean": 96.0,
+  "drop": 1.25,
+  "drop_ci95": [
+   -0.25000000000000006,
+   2.75
+  ],
+  "discordant": 40
+ },
+ "nvfp4": {
+  "per_suite": {
+   "libero_spatial": 99.0,
+   "libero_object": 99.5,
+   "libero_goal": 97.5,
+   "libero_10": 96.5
+  },
+  "mean": 98.125,
+  "drop": -0.8750000000000001,
+  "drop_ci95": [
+   -2.125,
+   0.375
+  ],
+  "discordant": 27
+ },
+ "int4": {
+  "per_suite": {
+   "libero_spatial": 98.5,
+   "libero_object": 99.0,
+   "libero_goal": 98.0,
+   "libero_10": 93.5
+  },
+  "mean": 97.25,
+  "drop": 0.0,
+  "drop_ci95": [
+   -1.375,
+   1.375
+  ],
+  "discordant": 32
+ },
+ "mixed": {
+  "per_suite": {
+   "libero_spatial": 98.0,
+   "libero_object": 99.5,
+   "libero_goal": 97.0,
+   "libero_10": 91.5
+  },
+  "mean": 96.50000000000001,
+  "drop": 0.75,
+  "drop_ci95": [
+   -0.7500000000000001,
+   2.2500000000000004
+  ],
+  "discordant": 40
+ }
+}

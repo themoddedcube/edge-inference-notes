@@ -17,6 +17,7 @@ says how far the evidence goes: a single day's run, or repeated and confirmed.
 | Section | Note | Summary |
 |---|---|---|
 | Baselines | [Thor's roofline, measured](baselines/thor-roofline.md) | DRAM and L2 bandwidth, GEMM throughput, and the ridge points they imply, against the spec |
+| Quantization | [4-bit weights and π0.5: what LIBERO can and can't tell you](quantization/pi05-weight-quant.md) | Weight-only FP8, NVFP4 and INT4 on π0.5: no drop LIBERO can detect, and why that is a weaker claim than it sounds |
 
 </div>
 

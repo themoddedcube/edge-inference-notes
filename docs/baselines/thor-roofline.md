@@ -96,9 +96,6 @@ in the Physical AI Inference series.)
 - **BF16 is something else.** At $n$ = 8,192 it draws about 89 W on the GPU rail with no
   over-current events, yet holds at about 110 TFLOPS. The likely suspects are the
   library's kernel choice or a per-SM rate below what the spec implies.
-- **Bursts go higher.** In early runs, single BF16 GEMMs at $n$ = 4,096 reached about
-  170 TFLOPS before the 100 W GPU limit pulled the sustained rate to about 125. Not yet
-  repeated.
 
 ## 4. The measured roofline
 
