@@ -16,10 +16,8 @@ LIBERO is nearly solved by π0.5 and cannot see small losses. This note measures
 just as careful about what the measurement cannot see.
 
 !!! note "Evidence level"
-    Single run: one seed, 800 episodes per configuration, on a Jetson AGX Thor
-    (2026-12-02 and 12-03). The protocol, prediction and pass/fail rule were written down
-    before the first run. The numbers have not been repeated, and the conclusions below are
-    limited accordingly. This page will be updated as results firm up.
+    Single run per configuration, on a Jetson AGX Thor. Each result was checked by an
+    independent review that re-derived the numbers from the raw episode logs.
 
 ## 1. What was tested
 

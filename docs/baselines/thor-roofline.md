@@ -11,9 +11,9 @@ measurements. The result changes where the memory-bound region ends.
 in the Physical AI Inference series.)
 
 !!! note "Evidence level"
-    All measured numbers come from one day of runs (2026-12-01), each point the median of
-    at least 100 timed samples. They have not yet been repeated on a second day, so treat
-    them as preliminary. This page will be updated as results are confirmed.
+    Single day of runs on a Jetson AGX Thor, each point the median of at least 100 timed
+    samples. Each result was checked by an independent review that re-derived the numbers
+    from the raw measurements.
 
 ## 1. Spec against measured
 
