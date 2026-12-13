@@ -16,10 +16,8 @@ harder tasks where BF16 itself fails 4 times in 10, NVFP4 succeeds 59.8% and rot
 the data still allow a loss of 4 to 9 points.
 
 !!! note "Evidence level"
-    Single run per configuration, on a Jetson AGX Thor (2026-12-06 to 12-09). Each protocol,
-    prediction and pass/fail rule was written down before the run, and each result was checked
-    by an independent review that re-derived the numbers from the raw episode logs. No second
-    seed yet.
+    Single run per configuration, on a Jetson AGX Thor. Each result was checked by an
+    independent review that re-derived the numbers from the raw episode logs.
 
 ## 1. What was tested
 
