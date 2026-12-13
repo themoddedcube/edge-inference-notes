@@ -55,5 +55,6 @@ nav:
   - Home: index.md
   - Baselines:
       - "Thor's roofline, measured": baselines/thor-roofline.md
-  - Quantization:
-      - "4-bit weights on π0.5": quantization/pi05-weight-quant.md
+  - "Series: π0.5 at 4 bits":
+      - "Part 1: 4-bit weights": quantization/pi05-weight-quant.md
+      - "Part 2: activations and harder tasks": quantization/pi05-w4a4-harder-tasks.md
