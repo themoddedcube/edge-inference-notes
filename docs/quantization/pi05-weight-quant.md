@@ -1,5 +1,9 @@
 # 4-bit weights and π0.5: what LIBERO can and can't tell you
 
+!!! abstract "Series: π0.5 at 4 bits"
+    **Part 1: 4-bit weights** · [Part 2: activations and harder tasks](pi05-w4a4-harder-tasks.md) ·
+    Part 3: how much 4-bit moves the actions (in progress)
+
 ## Foreword
 
 Vision-language-action models are large for an edge device. π0.5 has about 2.8 billion
@@ -99,6 +103,9 @@ On LIBERO, rounding π0.5's weights to 4 bits costs nothing that the benchmark c
 That is a weaker statement than "4-bit is safe": LIBERO is too easy for π0.5 to separate
 small differences. A harder benchmark, more seeds, or real hardware would be needed before
 counting on it.
+
+[Part 2](pi05-w4a4-harder-tasks.md) takes on two of these: activations at 4 bits too, and
+harder tasks where π0.5 often fails.
 
 ## Data and code
 

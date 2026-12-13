@@ -50,44 +50,48 @@ matching transform on the other operand, so it changes only the rounding error.
 
 ## 2. Standard suites: 4-bit activations cost nothing visible either
 
-| Configuration | Spatial | Object | Goal | Long | Mean | Change vs BF16, points (95% CI) |
+Drop = BF16's success rate minus the configuration's, in points, as in Part 1 (positive means
+worse than BF16).
+
+| Configuration | Spatial | Object | Goal | Long | Mean | Drop vs BF16 (95% CI) |
 |---|---|---|---|---|---|---|
 | BF16 | 100 | 98 | 95 | 95 | 97.00 | - |
-| NVFP4, dynamic | 100 | 97 | 98 | 96 | 97.75 | +0.75 (−1.25 to +2.75) |
-| NVFP4, static | 97 | 99 | 98 | 98 | 98.00 | +1.00 (−0.75 to +2.75) |
-| MXFP4, rotated | 100 | 99 | 98 | 94 | 97.75 | +0.75 (−0.75 to +2.50) |
-| MXFP4 | 99 | 98 | 98 | 91 | 96.50 | −0.50 (−2.75 to +1.50) |
-
-<!-- TODO figure: change vs BF16 with 95% CIs, all configurations, both benchmarks (code/make_figures.py palette) -->
-
-- **No configuration differs from BF16.** Every interval includes zero, even for plain
-  MXFP4, whose offline action error is about 3 times NVFP4's.
-- **The yardstick is BF16 itself.** Rerunning BF16 with a different random seed moved its
-  success by 0.75 points, with 19 episodes changing outcome. The 4-bit configurations move by
-  the same amount. At this resolution NVFP4 W4A4 is indistinguishable from a reseeded BF16
-  run.
-- **Still the ceiling.** With BF16 at 97%, these runs can rule out drops of more than about
-  2-3 points, no smaller.
+| NVFP4, dynamic | 100 | 97 | 98 | 96 | 97.75 | −0.75 (−2.75 to +1.25) |
+| NVFP4, static | 97 | 99 | 98 | 98 | 98.00 | −1.00 (−2.75 to +0.75) |
+| MXFP4, rotated | 100 | 99 | 98 | 94 | 97.75 | −0.75 (−2.50 to +0.75) |
+| MXFP4 | 99 | 98 | 98 | 91 | 96.50 | +0.50 (−1.75 to +2.75) |
 
 ## 3. Harder tasks: still no visible drop, but wide uncertainty
 
-| Configuration | Success (630 episodes) | Change vs BF16, points (90% CI, by task) |
+| Configuration | Success (630 episodes) | Drop vs BF16 (95% CI, clustered by task) |
 |---|---|---|
 | BF16 | 58.9% | - |
-| NVFP4, static | 59.8% | +0.95 (−3.5 to +5.4) |
-| MXFP4, rotated | 57.8% | −1.1 (−7.6 to +5.4) |
+| NVFP4, static | 59.8% | −0.95 (−6.2 to +4.4) |
+| MXFP4, rotated | 57.8% | +1.11 (−6.5 to +9.1) |
 
-- **Neither format is distinguishable from BF16**, on tasks where BF16 itself fails 4 times
-  in 10.
-- **But the intervals are wide.** At 90% confidence, rotated MXFP4 could be up to about 7.6
-  points worse than BF16, and NVFP4 up to about 3.5 points worse. Whether the two formats are
-  within 5 points of each other is unresolved.
-- **MXFP4 rotated moves individual tasks; NVFP4 does not detectably.** Task by task, rotated
-  MXFP4 swings by 10 to 30 points in either direction, more than sampling explains. On "put
-  the black bowl on the plate" it succeeded 18 times in 45, against 29 for BF16 and 32 for
-  NVFP4; on "pick up the black bowl on the left and put it in the tray", 30 against 23 for
-  both. NVFP4 shows no such task-level effect. This was found after the fact, so
-  it is a lead, not a result.
+<figure markdown>
+  ![Drop in success vs BF16 for each 4-bit format, on LIBERO's standard suites and on 14 harder LIBERO-90 tasks](../assets/figures/pi05-w4a4-drop.svg)
+  <figcaption>Figure 1. With activations at 4 bits too, no format's success differs from BF16 on
+  either benchmark: every 95% interval crosses zero. On the harder tasks the intervals are wide
+  enough to hide a loss of 4 to 9 points.</figcaption>
+</figure>
+
+- **The yardstick is BF16 itself.** Rerunning BF16 on the standard suites with a different
+  random seed moved its success by 0.75 points, with 19 episodes changing outcome. The 4-bit
+  configurations move by about the same amount. At this resolution NVFP4 W4A4 is
+  indistinguishable from a reseeded BF16 run.
+- **Even plain MXFP4 holds on the standard suites**, although its offline action error is
+  about 3 times NVFP4's. The ceiling is still the limit there: with BF16 at 97%, these runs
+  rule out drops of more than about 2-3 points, no smaller.
+- **On the harder tasks, a drop of several points is not ruled out.** At 95% confidence,
+  rotated MXFP4 could be up to about 9 points worse than BF16, and NVFP4 up to about 4.4.
+  Whether the two formats are within 5 points of each other is unresolved.
+- **Rotated MXFP4 moves individual tasks; NVFP4 does not detectably.** Task by task, rotated
+  MXFP4 swings by 10 to 30 points in either direction, more than sampling explains. On "put the
+  black bowl on the plate" it succeeded 18 times in 45, against 29 for BF16 and 32 for NVFP4; on
+  "pick up the black bowl on the left and put it in the tray", 30 against 23 for both. NVFP4
+  shows no such task-level effect. This was found after the fact, so it is a lead, not a
+  result.
 - **Why more trials would not help.** The uncertainty comes from how few tasks there are, not
   how few episodes: the format's effect changes sign from task to task. A deciding test needs
   roughly 100 or more mid-difficulty tasks, which LIBERO-90 does not have for this checkpoint.
@@ -121,7 +125,7 @@ matching transform on the other operand, so it changes only the rounding error.
 
 ## Data and code
 
-<!-- TODO: copy per-episode results and analysis scripts for E9, E10 and E11 into this repo before publishing -->
-- Per-episode results: `data/pi05-w4a4/` (to add)
-- Format simulation: `code/` (to add)
-- Analysis and figures: `code/` (to add)
+- Per-episode results (one line per episode, in LIBERO's fixed order):
+  [`data/pi05-w4a4/`](https://github.com/themoddedcube/edge-inference-notes/tree/main/data/pi05-w4a4)
+- Analysis, intervals and figure:
+  [`code/pi05_w4a4_figures.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_w4a4_figures.py)

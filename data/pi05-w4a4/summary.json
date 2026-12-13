@@ -1,0 +1,126 @@
+{
+ "standard": {
+  "bf16": {
+   "success": 97.0,
+   "per_suite": {
+    "libero_spatial": 100.0,
+    "libero_object": 98.0,
+    "libero_goal": 95.0,
+    "libero_10": 95.0
+   }
+  },
+  "nvfp4_dynamic": {
+   "success": 97.75,
+   "drop": -0.75,
+   "drop_ci95": [
+    -2.75,
+    1.25
+   ],
+   "drop_ci90": [
+    -2.5,
+    1.0
+   ],
+   "only_bf16": 7,
+   "only_config": 10,
+   "per_suite": {
+    "libero_spatial": 100.0,
+    "libero_object": 97.0,
+    "libero_goal": 98.0,
+    "libero_10": 96.0
+   }
+  },
+  "nvfp4_static": {
+   "success": 98.0,
+   "drop": -1.0,
+   "drop_ci95": [
+    -2.75,
+    0.75
+   ],
+   "drop_ci90": [
+    -2.5,
+    0.5
+   ],
+   "only_bf16": 5,
+   "only_config": 9,
+   "per_suite": {
+    "libero_spatial": 97.0,
+    "libero_object": 99.0,
+    "libero_goal": 98.0,
+    "libero_10": 98.0
+   }
+  },
+  "mxfp4_rotated": {
+   "success": 97.75,
+   "drop": -0.75,
+   "drop_ci95": [
+    -2.5,
+    0.75
+   ],
+   "drop_ci90": [
+    -2.25,
+    0.5
+   ],
+   "only_bf16": 4,
+   "only_config": 7,
+   "per_suite": {
+    "libero_spatial": 100.0,
+    "libero_object": 99.0,
+    "libero_goal": 98.0,
+    "libero_10": 94.0
+   }
+  },
+  "mxfp4": {
+   "success": 96.5,
+   "drop": 0.5,
+   "drop_ci95": [
+    -1.7500000000000002,
+    2.75
+   ],
+   "drop_ci90": [
+    -1.25,
+    2.25
+   ],
+   "only_bf16": 11,
+   "only_config": 9,
+   "per_suite": {
+    "libero_spatial": 99.0,
+    "libero_object": 98.0,
+    "libero_goal": 98.0,
+    "libero_10": 91.0
+   }
+  }
+ },
+ "harder": {
+  "bf16": {
+   "success": 58.88888888888889
+  },
+  "nvfp4_static": {
+   "success": 59.84126984126984,
+   "drop": -0.9523809523809524,
+   "drop_ci95": [
+    -6.190476190476191,
+    4.444444444444445
+   ],
+   "drop_ci90": [
+    -5.396825396825397,
+    3.492063492063492
+   ],
+   "only_bf16": 60,
+   "only_config": 66
+  },
+  "mxfp4_rotated": {
+   "success": 57.77777777777777,
+   "drop": 1.1111111111111112,
+   "drop_ci95": [
+    -6.507936507936509,
+    9.047619047619047
+   ],
+   "drop_ci90": [
+    -5.396825396825397,
+    7.6190476190476195
+   ],
+   "only_bf16": 78,
+   "only_config": 71
+  }
+ }
+}
