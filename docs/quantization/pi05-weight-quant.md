@@ -8,8 +8,11 @@
 
 Vision-language-action models are large for an edge device. π0.5 has about 2.8 billion
 parameters in its linear layers, and at BF16 those weights alone take about 5 GiB. Rounding
-them to 8 or 4 bits is the obvious way to shrink the model. The question is what it costs
-the robot. This note measures that cost for π0.5 on the LIBERO simulation benchmark, and is
+them to 8 or 4 bits is the obvious way to shrink the model; the question is what it costs the
+robot. On the LIBERO simulation benchmark the answer is nothing that can be measured: with its
+weights in FP8, NVFP4 or INT4, π0.5 succeeds 96.0 to 98.1% of the time against 97.25% for BF16,
+and every difference is within noise. That is a weaker statement than "4-bit is safe", because
+LIBERO is nearly solved by π0.5 and cannot see small losses. This note measures the cost and is
 just as careful about what the measurement cannot see.
 
 !!! note "Evidence level"
@@ -20,14 +23,14 @@ just as careful about what the measurement cannot see.
 
 ## 1. What was tested
 
-- **Model.** π0.5 (`pi05_libero`, openpi's PyTorch checkpoint), served by openpi's own
-  policy server, in eager mode.
-- **Benchmark.** LIBERO, four suites (spatial, object, goal, long-horizon "libero_10"),
-  10 tasks each, 20 trials per task with LIBERO's fixed initial states. That is
-  800 episodes per configuration, run by openpi's unmodified LIBERO client.
-- **Quantization.** Weight-only, simulated. Every linear layer's weights are rounded to the
-  target format and written back. Activations stay in BF16. Embedding tables, norms, biases
-  and the patch-embedding convolution stay in BF16.
+The model is π0.5 (`pi05_libero`, openpi's PyTorch checkpoint), served by openpi's own policy
+server in eager mode and evaluated by its unmodified LIBERO client. LIBERO's four suites
+(spatial, object, goal and the long-horizon "libero_10") have 10 tasks each; every task ran 20
+trials from LIBERO's fixed initial states, 800 episodes per configuration.
+
+Quantization here is weight-only and simulated: every linear layer's weights are rounded to the
+target format and written back, while activations, embedding tables, norms, biases and the
+patch-embedding convolution stay in BF16.
 
 | Configuration | Format |
 |---|---|
@@ -37,12 +40,23 @@ just as careful about what the measurement cannot see.
 | INT4 | Symmetric round-to-nearest, groups of 128, BF16 scales |
 | Mixed | NVFP4, with the layers most sensitive to it kept at FP8 (about 10% of parameters) |
 
-- **Statistics.** Configurations are compared episode by episode: each one sees the same
-  tasks and the same initial states. The drop is BF16's success rate minus the
-  configuration's, in percentage points. Its 95% confidence interval comes from a paired
-  bootstrap, resampling (task, trial) within each suite, 10,000 times.
+Every configuration sees the same tasks and initial states, so they are compared episode by
+episode. The drop is BF16's success rate minus the configuration's, in percentage points, with
+a 95% interval from a paired bootstrap that resamples (task, trial) within each suite 10,000
+times.
 
-## 2. Results
+## 2. No weight format produces a measurable drop
+
+<figure markdown>
+  ![Drop in LIBERO success by weight format](../assets/figures/pi05-weight-quant-drop.svg)
+  <figcaption>Figure 1. Every interval crosses BF16's line. A real drop of more than about 1.4
+  points at INT4, or 0.4 points at NVFP4, would have shown.</figcaption>
+</figure>
+
+Each dot is one format's drop against BF16 and its bar the 95% interval; right of the dashed
+line is worse than BF16. All four intervals include zero, and exact McNemar tests on the paired
+episodes agree (p = 0.15 for FP8, 0.25 for NVFP4, 1.00 for INT4 and 0.43 for the mixed
+configuration). Our BF16 mean of 97.25% is within half a point of openpi's published 96.85%.
 
 | Configuration | Spatial | Object | Goal | Long | Mean |
 |---|---|---|---|---|---|
@@ -52,63 +66,45 @@ just as careful about what the measurement cannot see.
 | NVFP4 | 99.0 | 99.5 | 97.5 | 96.5 | 98.13 |
 | INT4 | 98.5 | 99.0 | 98.0 | 93.5 | 97.25 |
 
-Our BF16 mean of 97.25% is within half a point of openpi's published 96.85%.
-
-<figure markdown>
-  ![Drop in LIBERO success by weight format](../assets/figures/pi05-weight-quant-drop.svg)
-  <figcaption>Figure 1. No weight format produces a drop distinguishable from zero: every
-  95% interval crosses it. A real drop of more than about 1.4 points at INT4, or 0.4
-  points at NVFP4, would have shown.</figcaption>
-</figure>
-
-- **No measurable drop.**
-  - Every interval includes zero.
-  - Exact McNemar tests on the paired episodes agree: p = 0.15 for FP8, 0.25 for NVFP4,
-    1.00 for INT4 and 0.43 for mixed.
-- **The ordering is not meaningful.**
-  - FP8, the format closest to BF16, has the largest point drop. Most of it comes from a
-    single long-horizon task: putting both moka pots on the stove.
-  - At this resolution, the differences between formats are noise.
-- **Offline error ranks the formats as expected.** Run on 64 recorded observations with
-  the same noise, the action chunks stay close to BF16, and the error grows FP8 < mixed
-  < NVFP4 < INT4 (relative MSE 4.6e-5 to 8.5e-4). It just doesn't show up as failed
-  episodes.
+The ordering between formats is not meaningful. FP8, the format closest to BF16, has the
+largest point drop, and most of it comes from a single long-horizon task, putting both moka pots
+on the stove; at this resolution the differences between formats are noise. Offline, the formats
+do rank as expected: on 64 recorded observations with the same noise, the action chunks stay
+close to BF16 and the error grows from FP8 to mixed to NVFP4 to INT4 (relative MSE 4.6e-5 to
+8.5e-4). That error simply does not show up as failed episodes.
 
 ## 3. What this does not show
 
-- **LIBERO is near its ceiling for π0.5.**
-  - BF16 fails 22 of 800 episodes, so there is little room for a drop to show.
-  - The experiment can rule out drops larger than about 1.4 points. It cannot tell 4-bit
-    from BF16 below that.
-  - A common accuracy target is 99% of the reference, which allows a drop of about 1
-    point here. INT4 is not shown to meet it; NVFP4 is.
-- **One seed.**
-  - Episodes share initial states across configurations, but the policy's sampling noise
-    drifts out of step once an episode's length differs.
-  - Episode-to-episode noise was not measured with a second seed.
-- **Weights only.** Deployed FP8 and FP4 engines usually quantize activations too. These
-  results are an upper bound for them.
-- **Round-to-nearest only.** No calibration-based method (GPTQ, AWQ) was needed, but none
-  was tested either.
-- **Published results disagree.**
-  - LoopQ (arXiv 2611.05093) and ActQuant (arXiv 2605.24011) also find π0.5 essentially
-    unchanged at 4-bit weights on LIBERO.
-  - HoloQ-VLA (arXiv 2605.28803) reports LIBERO success collapsing to 10-16% when the whole
-    of π0.5 is quantized to 4-bit weights.
-  - We don't see that, and haven't found out why.
+LIBERO is near its ceiling for π0.5. BF16 fails only 22 of 800 episodes, so there is little room
+for a drop to show: the experiment rules out drops larger than about 1.4 points and cannot tell
+4-bit from BF16 below that. A common accuracy target is 99% of the reference, which allows a
+drop of about 1 point here; INT4 is not shown to meet it, NVFP4 is.
+
+There is one seed. Episodes share initial states across configurations, but the policy's
+sampling noise drifts out of step once an episode's length differs, and episode-to-episode noise
+was not measured with a second seed. Only the weights were quantized, while deployed FP8 and FP4
+engines usually quantize activations too, so these results are an upper bound for them. And only
+round-to-nearest was tested: no calibration-based method such as GPTQ or AWQ was needed, but none
+was tried either.
+
+Published results disagree. LoopQ (arXiv 2611.05093) and ActQuant (arXiv 2605.24011) also find
+π0.5 essentially unchanged at 4-bit weights on LIBERO, but HoloQ-VLA (arXiv 2605.28803) reports
+LIBERO success collapsing to 10-16% when the whole of π0.5 is quantized to 4-bit weights. We do
+not see that, and have not found out why.
 
 ## 4. Takeaway
 
-On LIBERO, rounding π0.5's weights to 4 bits costs nothing that the benchmark can detect.
-That is a weaker statement than "4-bit is safe": LIBERO is too easy for π0.5 to separate
-small differences. A harder benchmark, more seeds, or real hardware would be needed before
-counting on it.
+On LIBERO, rounding π0.5's weights to 4 bits costs nothing that the benchmark can detect. That is
+a weaker statement than "4-bit is safe": LIBERO is too easy for π0.5 to separate small
+differences, and a harder benchmark, more seeds or real hardware is needed before counting on it.
 
-[Part 2](pi05-w4a4-harder-tasks.md) takes on two of these: activations at 4 bits too, and
+[Part 2](pi05-w4a4-harder-tasks.md) takes on two of these limits: activations at 4 bits too, and
 harder tasks where π0.5 often fails.
 
 ## Data and code
 
-- Per-episode results: [`data/pi05-weight-quant/`](https://github.com/themoddedcube/edge-inference-notes/tree/main/data/pi05-weight-quant)
-- Quantizers: [`code/quantize_weights.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/quantize_weights.py)
-- Analysis and figure: [`code/pi05_quant_figures.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_quant_figures.py)
+| What | Where |
+|---|---|
+| Per-episode results | [`data/pi05-weight-quant/`](https://github.com/themoddedcube/edge-inference-notes/tree/main/data/pi05-weight-quant) |
+| Quantizers | [`code/quantize_weights.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/quantize_weights.py) |
+| Analysis and figure | [`code/pi05_quant_figures.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_quant_figures.py) |

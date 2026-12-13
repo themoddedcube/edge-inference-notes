@@ -103,27 +103,38 @@ for c in HARD:
     summary["harder"][c] = row(ref_h, load_hard(c), boot_hard)
 (DATA / "summary.json").write_text(json.dumps(summary, indent=1))
 
-fig, axes = plt.subplots(2, 1, figsize=(6.4, 3.9), sharex=True,
-                         gridspec_kw={"height_ratios": [len(STD), len(HARD)], "hspace": 0.55})
-panels = [("LIBERO's 4 standard suites (400 episodes; BF16 97.0%)", "standard", STD),
-          ("14 harder LIBERO-90 tasks (630 episodes; BF16 58.9%)", "harder", HARD)]
-for ax, (title, key, cfgs) in zip(axes, panels):
+NV, MX = "#6250d6", "#0e9aa7"
+COLOR = {"nvfp4_dynamic": NV, "nvfp4_static": NV, "mxfp4_rotated": MX, "mxfp4": MX}
+fig, axes = plt.subplots(2, 1, figsize=(7.2, 4.6), sharex=True,
+                         gridspec_kw={"height_ratios": [len(STD), len(HARD)], "hspace": 0.75})
+panels = [("LIBERO's four standard suites", "BF16 succeeds 97.0%; 400 episodes per format", "standard", STD),
+          ("14 harder LIBERO-90 tasks", "BF16 succeeds 58.9%; 630 episodes per format", "harder", HARD)]
+for ax, (title, sub, key, cfgs) in zip(axes, panels):
     ys = np.arange(len(cfgs))[::-1]
     for y, c in zip(ys, cfgs):
         r = summary[key][c]
         lo, hi = r["drop_ci95"]
-        ax.plot([lo, hi], [y, y], color=MARK, lw=2, solid_capstyle="round")
-        ax.plot(r["drop"], y, "o", ms=8, color=MARK, mec="white", mew=2)
-        ax.text(hi + 0.3, y, f"{r['drop']:+.2f}", va="center", color=INK, fontsize=9)
-    ax.axvline(0, color=MUTED, lw=1)
-    ax.set_yticks(ys, [LABELS[c] for c in cfgs])
-    ax.set_ylim(-0.6, len(cfgs) - 0.4)
-    ax.set_title(title, loc="left", fontsize=9.5, color=INK)
+        ax.plot([lo, hi], [y, y], color=COLOR[c], lw=3, solid_capstyle="round", alpha=0.45)
+        ax.plot(r["drop"], y, "o", ms=9, color=COLOR[c], mec="white", mew=2, zorder=3)
+        ax.text(hi + 0.35, y, f"{r['drop']:+.2f}".replace("-", "\u2212"), va="center", color=INK,
+                fontsize=10, fontweight="bold")
+    ax.axvline(0, color=INK, lw=1, ls=(0, (4, 3)), zorder=1)
+    ax.set_yticks(ys, [LABELS[c] for c in cfgs], fontweight="bold", color=INK, fontsize=10.5)
+    ax.set_ylim(-0.7, len(cfgs) - 0.3)
+    ax.annotate(title, xy=(0, 1), xycoords="axes fraction", xytext=(0, 24), textcoords="offset points",
+                fontsize=11.5, fontweight="bold", color=INK, va="bottom")
+    ax.annotate(sub, xy=(0, 1), xycoords="axes fraction", xytext=(0, 8), textcoords="offset points",
+                fontsize=9.5, color=MUTED, va="bottom")
     ax.grid(axis="y", visible=False)
-axes[-1].set_xlabel("Drop vs BF16, points (95% CI); right of zero is worse")
-axes[-1].set_xlim(-8, 11)
-axes[-1].set_xticks(range(-8, 11, 2))
-fig.subplots_adjust(left=0.24, right=0.97, bottom=0.14, top=0.93)
+    ax.spines["bottom"].set_visible(key == "harder")
+axes[-1].set_xlabel("drop in success vs BF16, points (95% interval)   \u2190 better    worse \u2192",
+                    color=MUTED, fontsize=9.5)
+axes[-1].set_xlim(-8, 12)
+axes[-1].set_xticks(range(-8, 11, 2), [f"{t:+d}".replace("-", "\u2212") if t else "0\nBF16" for t in range(-8, 11, 2)])
+handles = [plt.Line2D([], [], marker="s", ls="", ms=10, color=NV), plt.Line2D([], [], marker="s", ls="", ms=10, color=MX)]
+fig.legend(handles, ["NVFP4 family", "MXFP4 family"], loc="upper left", bbox_to_anchor=(0.01, 0.995), ncol=2,
+           frameon=False, fontsize=10, handletextpad=0.4, columnspacing=1.6)
+fig.subplots_adjust(left=0.2, right=0.96, bottom=0.15, top=0.80)
 OUT.mkdir(parents=True, exist_ok=True)
 fig.savefig(OUT / "pi05-w4a4-drop.svg")
 print(json.dumps({k: {c: {f: v for f, v in r.items() if f != "per_suite"} for c, r in summary[k].items()}

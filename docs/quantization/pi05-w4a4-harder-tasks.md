@@ -6,126 +6,124 @@
 
 ## Foreword
 
-[Part 1](pi05-weight-quant.md) found that rounding π0.5's weights to 4 bits costs nothing LIBERO
-can detect, and listed what that could not show: the activations were left at BF16, LIBERO is
-near its ceiling for π0.5, and there was one seed. This part takes on the first two. The
-activations are rounded to 4 bits as well, in two common 4-bit formats, and the policy is then
-run on LIBERO-90 tasks where it fails about 40% of the time even in BF16.
+[Part 1](pi05-weight-quant.md) rounded π0.5's weights to 4 bits and found no loss that LIBERO
+could detect, but it left the activations at BF16 and ran on suites where π0.5 almost never
+fails. This part closes both gaps. With weights and activations both at 4 bits, in the two
+common block-scaled formats, π0.5 still succeeds 96.5 to 98.0% of the time on LIBERO's
+standard suites against 97.0% for BF16, which is no more than a reseeded BF16 run moves. On 14
+harder tasks where BF16 itself fails 4 times in 10, NVFP4 succeeds 59.8% and rotated MXFP4
+57.8%, against 58.9% for BF16. No format is distinguishable from BF16, but on the harder tasks
+the data still allow a loss of 4 to 9 points.
 
 !!! note "Evidence level"
     Single run per configuration, on a Jetson AGX Thor (2026-12-06 to 12-09). Each protocol,
-    prediction and pass/fail rule was written down before the run, and each result was then
-    checked by an independent review that re-derived the numbers from the raw episode logs.
-    The numbers have not been repeated on a second seed.
+    prediction and pass/fail rule was written down before the run, and each result was checked
+    by an independent review that re-derived the numbers from the raw episode logs. No second
+    seed yet.
 
 ## 1. What was tested
 
-- **Model and serving.** As in Part 1: π0.5 (`pi05_libero`, openpi's PyTorch checkpoint),
-  openpi's policy server and its unmodified LIBERO client.
-- **Quantization: weights and activations (W4A4), simulated.** Every linear layer's weights
-  and its input activations are rounded to the 4-bit format, then multiplied with FP32
-  accumulation. Norms, embeddings and attention score computations stay in BF16. This is a
-  simulation of the number formats, not a deployed FP4 kernel.
+The setup is Part 1's: π0.5 (`pi05_libero`, openpi's PyTorch checkpoint), served by openpi's
+own policy server and evaluated by its unmodified LIBERO client. What changes is that every
+linear layer now rounds its input activations to 4 bits as well as its weights (W4A4), then
+multiplies with FP32 accumulation. Norms, embeddings and the attention score computations stay
+in BF16. This simulates the number formats exactly; it is not a deployed FP4 kernel.
 
-| Configuration | Elements | Block | Block scale | Activation tensor scale |
+| Format | Elements | Block | Block scale | Activation tensor scale |
 |---|---|---|---|---|
 | NVFP4, dynamic | E2M1 | 16 | E4M3 | recomputed on every call |
 | NVFP4, static | E2M1 | 16 | E4M3 | fixed, calibrated offline |
-| MXFP4 | E2M1 | 32 | power of two (E8M0) | none |
-| MXFP4, rotated | E2M1 | 32 | power of two (E8M0) | none; a random-sign Hadamard transform is applied to both operands before rounding |
+| MXFP4 | E2M1 | 32 | power of two | none |
+| MXFP4, rotated | E2M1 | 32 | power of two | none, after a random-sign Hadamard transform |
 
-The rotation spreads outliers across a block before rounding and is undone exactly by the
-matching transform on the other operand, so it changes only the rounding error.
+The rotation in the last row mixes each block's values before rounding, so a single large value
+no longer forces a coarse scale on its neighbours. The matching transform on the other operand
+undoes it exactly, so only the rounding error changes.
 
-- **Two benchmarks.**
-  1. LIBERO's four standard suites, 10 tasks each, 10 trials per task: 400 episodes per
-     configuration.
-  2. 14 tasks from LIBERO-90, which this checkpoint was not fine-tuned on, chosen because
-     BF16 succeeded on 2 to 4 of 5 screening trials. Then 45 new trials per task, 630
-     episodes per configuration.
-- **Statistics.** Configurations see the same tasks and initial states, and are compared
-  episode by episode. On the 14 harder tasks the format's effect varied from task to task,
-  so the confidence intervals there resample whole tasks, not episodes. That makes them about
-  twice as wide, and more honest.
+Two benchmarks follow. The first is LIBERO's four standard suites, 10 tasks each at 10 trials,
+400 episodes per format. The second is 14 tasks from LIBERO-90, which this checkpoint was not
+fine-tuned on, chosen because BF16 solved 2 to 4 of 5 screening trials on each; every format
+then ran 45 fresh trials per task, 630 episodes. All formats see the same tasks and initial
+states, so they are compared episode by episode. On the harder tasks the format's effect varies
+from task to task, so their intervals resample whole tasks rather than episodes, which makes
+them about twice as wide and more honest.
 
-## 2. Standard suites: 4-bit activations cost nothing visible either
-
-Drop = BF16's success rate minus the configuration's, in points, as in Part 1 (positive means
-worse than BF16).
-
-| Configuration | Spatial | Object | Goal | Long | Mean | Drop vs BF16 (95% CI) |
-|---|---|---|---|---|---|---|
-| BF16 | 100 | 98 | 95 | 95 | 97.00 | - |
-| NVFP4, dynamic | 100 | 97 | 98 | 96 | 97.75 | −0.75 (−2.75 to +1.25) |
-| NVFP4, static | 97 | 99 | 98 | 98 | 98.00 | −1.00 (−2.75 to +0.75) |
-| MXFP4, rotated | 100 | 99 | 98 | 94 | 97.75 | −0.75 (−2.50 to +0.75) |
-| MXFP4 | 99 | 98 | 98 | 91 | 96.50 | +0.50 (−1.75 to +2.75) |
-
-## 3. Harder tasks: still no visible drop, but wide uncertainty
-
-| Configuration | Success (630 episodes) | Drop vs BF16 (95% CI, clustered by task) |
-|---|---|---|
-| BF16 | 58.9% | - |
-| NVFP4, static | 59.8% | −0.95 (−6.2 to +4.4) |
-| MXFP4, rotated | 57.8% | +1.11 (−6.5 to +9.1) |
+## 2. No format differs from BF16 on either benchmark
 
 <figure markdown>
   ![Drop in success vs BF16 for each 4-bit format, on LIBERO's standard suites and on 14 harder LIBERO-90 tasks](../assets/figures/pi05-w4a4-drop.svg)
-  <figcaption>Figure 1. With activations at 4 bits too, no format's success differs from BF16 on
-  either benchmark: every 95% interval crosses zero. On the harder tasks the intervals are wide
-  enough to hide a loss of 4 to 9 points.</figcaption>
+  <figcaption>Figure 1. Every interval crosses BF16's line, on both benchmarks. On the harder
+  tasks the intervals are wide enough to hide a loss of 4 to 9 points.</figcaption>
 </figure>
 
-- **The yardstick is BF16 itself.** Rerunning BF16 on the standard suites with a different
-  random seed moved its success by 0.75 points, with 19 episodes changing outcome. The 4-bit
-  configurations move by about the same amount. At this resolution NVFP4 W4A4 is
-  indistinguishable from a reseeded BF16 run.
-- **Even plain MXFP4 holds on the standard suites**, although its offline action error is
-  about 3 times NVFP4's. The ceiling is still the limit there: with BF16 at 97%, these runs
-  rule out drops of more than about 2-3 points, no smaller.
-- **On the harder tasks, a drop of several points is not ruled out.** At 95% confidence,
-  rotated MXFP4 could be up to about 9 points worse than BF16, and NVFP4 up to about 4.4.
-  Whether the two formats are within 5 points of each other is unresolved.
-- **Rotated MXFP4 moves individual tasks; NVFP4 does not detectably.** Task by task, rotated
-  MXFP4 swings by 10 to 30 points in either direction, more than sampling explains. On "put the
-  black bowl on the plate" it succeeded 18 times in 45, against 29 for BF16 and 32 for NVFP4; on
-  "pick up the black bowl on the left and put it in the tray", 30 against 23 for both. NVFP4
-  shows no such task-level effect. This was found after the fact, so it is a lead, not a
-  result.
-- **Why more trials would not help.** The uncertainty comes from how few tasks there are, not
-  how few episodes: the format's effect changes sign from task to task. A deciding test needs
-  roughly 100 or more mid-difficulty tasks, which LIBERO-90 does not have for this checkpoint.
+Each dot is one format's drop in success against BF16, and its bar the 95% interval; left of
+the dashed line is better than BF16, right is worse. On the standard suites every format lands
+within a point of BF16, including plain MXFP4, whose action error measured offline is about
+three times NVFP4's. The best yardstick is BF16 itself: rerunning it with a different random
+seed moved its success by 0.75 points, with 19 episodes changing outcome. The 4-bit formats move
+by about the same, so at this resolution NVFP4 with 4-bit activations cannot be told apart from
+a reseeded BF16 run. With BF16 at 97%, though, these runs can only rule out drops larger than
+2 to 3 points.
+
+The harder tasks give a loss room to show, and none does: NVFP4 lands 0.95 points above BF16
+and rotated MXFP4 1.1 points below. But the intervals stretch much further than on the standard
+suites. At 95% confidence rotated MXFP4 could be as much as 9 points worse than BF16, and NVFP4
+4.4 points worse, so whether the two formats are within 5 points of each other is still open.
+
+| Format | Standard suites | Drop (95% CI) | Harder tasks | Drop (95% CI) |
+|---|---|---|---|---|
+| BF16 | 97.00% | - | 58.9% | - |
+| NVFP4, dynamic | 97.75% | −0.75 (−2.75 to +1.25) | - | - |
+| NVFP4, static | 98.00% | −1.00 (−2.75 to +0.75) | 59.8% | −0.95 (−6.2 to +4.4) |
+| MXFP4, rotated | 97.75% | −0.75 (−2.50 to +0.75) | 57.8% | +1.11 (−6.5 to +9.1) |
+| MXFP4 | 96.50% | +0.50 (−1.75 to +2.75) | - | - |
+
+## 3. Why the harder-task intervals stay wide
+
+On average the formats tie, but task by task they do not. Rotated MXFP4 swings individual tasks
+by 10 to 30 points in either direction, more than sampling alone explains: on "put the black
+bowl on the plate" it succeeded 18 times in 45, against 29 for BF16 and 32 for NVFP4, while on
+"pick up the black bowl on the left and put it in the tray" it succeeded 30 times against 23 for
+both. NVFP4 shows no such task-level effect. This pattern was found after the fact, so it is a
+lead rather than a result, but it explains the width of the intervals: when a format helps some
+tasks and hurts others, the answer depends on which tasks you happen to test.
+
+That also means more trials would not help. The uncertainty comes from having only 14 tasks,
+not from too few episodes per task. A test that could decide whether the formats are within 5
+points of each other needs roughly 100 or more tasks of this difficulty, and LIBERO-90 has only
+14 of them for this checkpoint.
 
 ## 4. What this does not show
 
-- **Simulated formats.** The rounding follows the format definitions, with FP32
-  accumulation. It was not compared bit for bit against a native FP4 matrix multiply, and
-  real FP4 kernels may accumulate differently.
-- **NVFP4 static was calibrated on the same 14 tasks.** MXFP4 needs no calibration, so this
-  gives NVFP4 a small advantage on the harder set.
-- **"Not fine-tuned on" is not "unseen".** LIBERO-90 shares scenes and objects with the
-  suites π0.5 was fine-tuned on.
-- **Other recipes can fail.** One published benchmark (VLAQuantBench, arXiv 2609.25376)
-  reports 0% success for π0.5 with INT4 W4A4 using per-token activation scales. These results
-  cover block-scaled FP4 only.
-- **One seed, one simulated robot.** Nothing here has run on a physical arm.
+The formats are simulated: the rounding follows each format's definition with FP32
+accumulation, and was not compared bit for bit against a native FP4 matrix multiply, whose
+accumulation may differ. NVFP4's static scale was calibrated on the same 14 harder tasks, a
+small advantage that MXFP4, which needs no calibration, did not get. "Not fine-tuned on" is not
+"unseen": LIBERO-90 shares scenes and objects with the suites π0.5 was fine-tuned on. Other
+4-bit recipes can fail outright; one published benchmark (VLAQuantBench, arXiv 2609.25376)
+reports 0% success for π0.5 with INT4 weights and activations using per-token scales, so these
+results cover block-scaled FP4 only. And everything here is one seed in one simulator, with no
+physical robot.
 
 ## 5. What it means
 
-- **Block-scaled 4-bit holds up beyond weights.** With activations at 4 bits as well, π0.5
-  keeps its LIBERO success on the standard suites and shows no detectable loss on tasks where
-  it often fails.
-- **Absence of a drop is not proof of parity.** The harder tasks leave room for a loss of
-  several points, and the standard suites leave room for 2-3.
-- **Next: why the success rate barely moves.** Offline, 4-bit changes π0.5's actions by
-  amounts that look significant, yet success does not follow. π0.5 samples every action from
-  random noise, so two BF16 runs on the same input already differ. Part 3 measures how 4-bit
-  error compares with that built-in variation, and whether 4-bit shifts the actions in a
-  consistent direction.
+**Block-scaled 4-bit holds up beyond the weights.** With activations at 4 bits as well, π0.5
+keeps its LIBERO success on the standard suites and shows no detectable loss on tasks where it
+often fails.
+
+**No detectable drop is not the same as no drop.** The standard suites leave room for a loss of
+2 to 3 points and the harder tasks for several more. Separating the formats needs many more
+mid-difficulty tasks, or a real robot.
+
+**Next: why success barely moves.** Measured offline, 4-bit changes π0.5's actions by amounts
+that look large, yet success does not follow. π0.5 samples every action from random noise, so
+two BF16 runs on the same input already disagree. Part 3 measures how 4-bit error compares with
+that built-in variation, and whether 4-bit shifts the actions in a consistent direction.
 
 ## Data and code
 
-- Per-episode results (one line per episode, in LIBERO's fixed order):
-  [`data/pi05-w4a4/`](https://github.com/themoddedcube/edge-inference-notes/tree/main/data/pi05-w4a4)
-- Analysis, intervals and figure:
-  [`code/pi05_w4a4_figures.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_w4a4_figures.py)
+| What | Where |
+|---|---|
+| Per-episode results, one line per episode in LIBERO's fixed order | [`data/pi05-w4a4/`](https://github.com/themoddedcube/edge-inference-notes/tree/main/data/pi05-w4a4) |
+| 4-bit format simulation (NVFP4, MXFP4, rotation) | [`code/fp4_simulation.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/fp4_simulation.py) |
+| Intervals and figure | [`code/pi05_w4a4_figures.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_w4a4_figures.py) |

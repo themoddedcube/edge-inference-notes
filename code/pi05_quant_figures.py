@@ -66,19 +66,28 @@ for c in CONFIGS:
                   "discordant": int((d != 0).sum())}
 (DATA / "summary.json").write_text(json.dumps(summary, indent=1))
 
-fig, ax = plt.subplots(figsize=(6.4, 2.6))
+fig, ax = plt.subplots(figsize=(7.2, 3.0))
 ys = np.arange(len(CONFIGS))[::-1]
 for y, c in zip(ys, CONFIGS):
     lo, hi = summary[c]["drop_ci95"]
-    ax.plot([lo, hi], [y, y], color=MARK, lw=2, solid_capstyle="round")
-    ax.plot(summary[c]["drop"], y, "o", ms=8, color=MARK, mec="white", mew=2)
-    ax.text(hi + 0.15, y, f"{summary[c]['drop']:+.2f}", va="center", color=INK, fontsize=9)
-ax.axvline(0, color=MUTED, lw=1)
-ax.set_yticks(ys, [LABELS[c] for c in CONFIGS])
-ax.set_xlabel("Drop in LIBERO success vs BF16 (points; 95% CI)")
+    ax.plot([lo, hi], [y, y], color=MARK, lw=3, solid_capstyle="round", alpha=0.45)
+    ax.plot(summary[c]["drop"], y, "o", ms=9, color=MARK, mec="white", mew=2, zorder=3)
+    ax.text(hi + 0.12, y, f"{summary[c]['drop']:+.2f}".replace("-", "\u2212"), va="center", color=INK,
+            fontsize=10, fontweight="bold")
+ax.axvline(0, color=INK, lw=1, ls=(0, (4, 3)), zorder=1)
+ax.set_yticks(ys, [LABELS[c] for c in CONFIGS], fontweight="bold", color=INK, fontsize=10.5)
+ax.set_ylim(-0.6, len(CONFIGS) - 0.4)
+ax.annotate("Weights only, LIBERO's four standard suites", xy=(0, 1), xycoords="axes fraction",
+            xytext=(0, 24), textcoords="offset points", fontsize=11.5, fontweight="bold", color=INK, va="bottom")
+ax.annotate(f"BF16 succeeds {summary['bf16']['mean']:.2f}%; 800 episodes per format", xy=(0, 1),
+            xycoords="axes fraction", xytext=(0, 8), textcoords="offset points", fontsize=9.5, color=MUTED,
+            va="bottom")
+ax.set_xlabel("drop in success vs BF16, points (95% interval)   \u2190 better    worse \u2192", color=MUTED,
+              fontsize=9.5)
 ax.set_xlim(-3, 4)
+ax.set_xticks(range(-3, 5), [f"{t:+d}".replace("-", "\u2212") if t else "0\nBF16" for t in range(-3, 5)])
 ax.grid(axis="y", visible=False)
-fig.subplots_adjust(left=0.33, right=0.97, bottom=0.2, top=0.95)
+fig.subplots_adjust(left=0.3, right=0.96, bottom=0.24, top=0.80)
 OUT.mkdir(parents=True, exist_ok=True)
 fig.savefig(OUT / "pi05-weight-quant-drop.svg")
 print(json.dumps({c: {k: summary[c][k] for k in ("drop", "drop_ci95")} for c in CONFIGS}, indent=1))
