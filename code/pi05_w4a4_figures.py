@@ -93,26 +93,31 @@ for c in HARD:
 import svg_charts as V  # noqa: E402
 
 COLOR = {"nvfp4_dynamic": V.PURPLE, "nvfp4_static": V.PURPLE, "mxfp4_rotated": V.TEAL, "mxfp4": V.TEAL}
-x = V.lin(-8, 12, 290, 900)
-row = 52
-c = V.Chart(560)
+x = V.lin(-8, 12, V.X0, V.X1)
+row, head = 52, 64            # row spacing; header block above each panel's grid
+c = V.Chart(0)
 c.legend([("NVFP4 family", V.PURPLE), ("MXFP4 family", V.TEAL)])
-panels = [("LIBERO's four standard suites", "BF16 97.0%, 400 episodes per format", "standard", STD, 110),
-          ("14 harder LIBERO-90 tasks", "BF16 58.9%, 630 episodes per format", "harder", HARD, 372)]
-grid_top, grid_bottom = 96, 372 + 12 + row * (len(HARD) - 1) + 26
-for t in range(-8, 13, 2):
-    c.line(x(t), grid_top, x(t), grid_bottom)
-    c.text(x(t), grid_bottom + 26, V.num(t, "+d") if t else "0", anchor="middle")
-c.line(x(0), grid_top, x(0), grid_bottom, stroke=V.INK, width=2, dash="6 5")
-for title, sub, key, cfgs, top in panels:
-    c.rect(20, top - 74, 960, 58, "#ffffff", rx=0)                 # keeps the grid out of the group header
-    c.text(20, top - 50, title, size=V.LABEL + 2, fill=V.INK, weight=700)
-    c.text(20, top - 28, sub, size=V.NOTE)
+y = 60
+panels = [("LIBERO's four standard suites", "BF16 97.0%, 400 episodes per format", "standard", STD),
+          ("14 harder LIBERO-90 tasks", "BF16 58.9%, 630 episodes per format", "harder", HARD)]
+for n, (title, sub, key, cfgs) in enumerate(panels):
+    c.text(V.LEFT, y + 14, title, size=V.LABEL + 2, fill=V.INK, weight=700, middle=True)
+    c.text(V.LEFT, y + 38, sub, size=V.NOTE, middle=True)
+    g0 = y + head
+    top = g0 + 30
+    bottom = top + row * (len(cfgs) - 1)
+    g1 = bottom + 26
+    last = n == len(panels) - 1
+    for t in range(-8, 13, 2):
+        c.line(x(t), g0, x(t), g1)
+        if last:
+            c.text(x(t), g1 + 22, V.num(t, "+d") if t else "0", anchor="middle", middle=True)
+    V.reference(c, x(0), g0, g1, "BF16" if n == 0 else "")
     rows = [(LABELS[k], summary[key][k]["drop"], *summary[key][k]["drop_ci95"], COLOR[k]) for k in cfgs]
-    V.interval_rows(c, rows, x, top + 12, row=row, x0=290)
-c.text(x(0) + 8, grid_top + 14, "BF16", size=V.NOTE, fill=V.INK)
-c.text(x(2), grid_bottom + 58, "Drop in success vs BF16, points (left is better, right is worse)", size=V.AXIS,
-       anchor="middle")
+    V.interval_rows(c, rows, x, top, row=row)
+    y = g1 + 30
+V.axis_title(c, g1 + 56, "Drop in success vs BF16, points (left is better, right is worse)")
+c.h = g1 + 80
 c.save(OUT / "pi05-w4a4-drop.svg")
 print(json.dumps({k: {c_: {f: v for f, v in r.items() if f != "per_suite"} for c_, r in summary[k].items()}
                   for k in summary}, indent=1))

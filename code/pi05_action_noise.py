@@ -19,11 +19,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import sys
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "pi05-action-noise"
 OUT = ROOT / "docs" / "assets" / "figures"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import svg_charts as V  # noqa: E402
 FMTS = ["nvfp4_static", "mxfp4_rotated", "fp8"]
 LABELS = {"nvfp4_static": "NVFP4, static", "mxfp4_rotated": "MXFP4, rotated", "fp8": "FP8"}
 
@@ -79,36 +83,24 @@ for f in FMTS:
     }
 (DATA / "summary.json").write_text(json.dumps(summary, indent=1))
 
-INK, MUTED, GRID, LIGHT = "#0f172a", "#64748b", "#e2e8f0", "#94a3b8"
-COLOR = {"nvfp4_static": "#6250d6", "mxfp4_rotated": "#0e9aa7", "fp8": "#475569"}
-FONT = "Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+COLOR = {"nvfp4_static": V.PURPLE, "mxfp4_rotated": V.TEAL, "fp8": V.SLATE}
 
 
-def svg_bars() -> str:
-    """Hand-built SVG: one rounded bar per format, BF16's own sample-to-sample distance as the dashed line at 1."""
-    W, H, x0, x1, xmax = 1000, 290, 230, 900, 1.2
-    X = lambda v: x0 + (x1 - x0) * v / xmax
+def svg_bars():
+    """One rounded bar per format; BF16's own sample-to-sample distance is the dashed line at 1."""
+    x = V.lin(0, 1.2, V.X0, V.X1)
     top, row, bar = 52, 58, 34
     bottom = top + row * len(FMTS) - (row - bar)
-    e = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
-         f'<rect width="{W}" height="{H}" fill="#ffffff"/>']
-    for t in (0, 0.25, 0.5, 0.75, 1.0):
-        e.append(f'<line x1="{X(t):.1f}" y1="{top - 10}" x2="{X(t):.1f}" y2="{bottom + 10}" stroke="{GRID}" stroke-width="1"/>')
-        e.append(f'<text x="{X(t):.1f}" y="{bottom + 34}" font-size="13" fill="{MUTED}" text-anchor="middle">{t:g}</text>')
-    for k, f in enumerate(FMTS):
-        v = summary[f]["format_over_noise_rms"]; y = top + k * row
-        e.append(f'<text x="{x0 - 14}" y="{y + bar / 2 + 5}" font-size="15" font-weight="700" fill="{INK}" text-anchor="end">{LABELS[f]}</text>')
-        e.append(f'<rect x="{x0}" y="{y}" width="{X(v) - x0:.1f}" height="{bar}" rx="3" fill="{COLOR[f]}"/>')
-        e.append(f'<text x="{X(v) + 10:.1f}" y="{y + bar / 2 + 6}" font-size="16" font-weight="700" fill="{INK}">{v:.2f}</text>')
-    e.append(f'<line x1="{X(1):.1f}" y1="{top - 10}" x2="{X(1):.1f}" y2="{bottom + 10}" stroke="{INK}" stroke-width="2" stroke-dasharray="6 5"/>')
-    e.append(f'<text x="{X(1) + 10:.1f}" y="{top + 12}" font-size="13" fill="{INK}">Two BF16 samples</text>')
-    e.append(f'<text x="{X(1) + 10:.1f}" y="{top + 30}" font-size="13" fill="{INK}">of the same input</text>')
-    e.append(f'<text x="{X(0.5):.1f}" y="{bottom + 66}" font-size="14" fill="{MUTED}" text-anchor="middle">'
-             f'Distance from BF16, relative to two BF16 samples (lower is closer)</text>')
-    e.append("</svg>")
-    return "\n".join(e)
+    c = V.Chart(bottom + 96)
+    V.grid_x(c, x, (0, 0.25, 0.5, 0.75, 1.0), top - 12, bottom + 12, fmt=lambda t: f"{t:g}")
+    V.bar_rows(c, [(LABELS[f], summary[f]["format_over_noise_rms"], COLOR[f]) for f in FMTS], x, top, row, bar)
+    V.reference(c, x(1), top - 12, bottom + 12, "")
+    c.text(x(1) + 12, top + 6, "Two BF16 samples", size=V.NOTE, fill=V.INK, middle=True)
+    c.text(x(1) + 12, top + 24, "of the same input", size=V.NOTE, fill=V.INK, middle=True)
+    V.axis_title(c, bottom + 80, "Distance from BF16, relative to two BF16 samples (lower is closer)", x(0), x(1))
+    return c
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-(OUT / "pi05-action-noise.svg").write_text(svg_bars())
+svg_bars().save(OUT / "pi05-action-noise.svg")
 print(json.dumps(summary, indent=1))

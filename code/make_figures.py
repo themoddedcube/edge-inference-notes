@@ -46,43 +46,36 @@ fp8 = float(np.median([float(r["median_tflops"]) for r in gemm if r["precision"]
 
 
 def fig_share_of_spec() -> V.Chart:
-    rows = [("DRAM bandwidth", dram / SPEC_DRAM_GBS, DRAM_C),
-            ("FP8 dense GEMM", fp8 / SPEC_FP8_TFLOPS, FP8_C),
-            ("BF16 dense GEMM", bf16 / SPEC_BF16_TFLOPS, DRAM_C)]
-    c = V.Chart(260)
-    x = V.lin(0, 100, 250, 900)
-    top, row, bar = 24, 58, 36
+    rows = [("DRAM bandwidth", 100 * dram / SPEC_DRAM_GBS, DRAM_C),
+            ("FP8 dense GEMM", 100 * fp8 / SPEC_FP8_TFLOPS, FP8_C),
+            ("BF16 dense GEMM", 100 * bf16 / SPEC_BF16_TFLOPS, DRAM_C)]
+    x = V.lin(0, 100, V.X0, V.X1)
+    top, row, bar = 24, 58, 34
     bottom = top + row * len(rows) - (row - bar)
-    for t in (0, 25, 50, 75, 100):
-        c.line(x(t), top - 10, x(t), bottom + 10)
-        c.text(x(t), bottom + 34, f"{t}%" if t == 100 else str(t), anchor="middle")
-    for k, (name, share, color) in enumerate(rows):
-        y = top + k * row
-        c.text(x(0) - 14, y + bar / 2 + 5, name, size=V.LABEL, fill=V.INK, weight=700, anchor="end")
-        c.rect(x(0), y, x(100) - x(0), bar, V.TRACK)
-        c.rect(x(0), y, x(100 * share) - x(0), bar, color)
-        c.text(x(100 * share) + 10, y + bar / 2 + 6, f"{100 * share:.0f}%", size=V.VALUE, fill=V.INK, weight=700)
-    c.text(x(50), bottom + 66, "Measured, as a share of the spec value", size=V.AXIS, anchor="middle")
+    c = V.Chart(bottom + 96)
+    V.grid_x(c, x, (0, 25, 50, 75, 100), top - 12, bottom + 12, fmt=lambda t: f"{t}%" if t == 100 else str(t))
+    V.bar_rows(c, rows, x, top, row, bar, fmt="{:.0f}%", track=True)
+    V.axis_title(c, bottom + 80, "Measured, as a share of the spec value")
     return c
 
 
 def fig_memory_path() -> V.Chart:
     """Block diagram: the two paths a byte takes to the SMs, with measured rates."""
-    c = V.Chart(210)
-    y0, h = 50, 110
+    c = V.Chart(160)
+    y0, h = 25, 110
 
     def box(x, w, title, sub, color):
         c.rect(x, y0, w, h, color, rx=14, opacity=0.12)
         c.rect(x, y0, w, h, "none", rx=14, stroke=color, stroke_width=2.5)
-        c.text(x + w / 2, y0 + 50, title, size=20, fill=V.INK, weight=700, anchor="middle")
-        c.text(x + w / 2, y0 + 80, sub, size=V.LABEL, anchor="middle")
+        c.text(x + w / 2, y0 + h / 2 - 14, title, size=20, fill=V.INK, weight=700, anchor="middle", middle=True)
+        c.text(x + w / 2, y0 + h / 2 + 16, sub, size=V.LABEL, anchor="middle", middle=True)
 
     def link(x0, x1, rate, note, color):
         c.arrow(x0, y0 + h / 2, x1, color)
-        c.text((x0 + x1) / 2, y0 + h / 2 - 16, rate, size=V.VALUE, fill=V.INK, weight=700, anchor="middle")
-        c.text((x0 + x1) / 2, y0 + h / 2 + 30, note, size=V.NOTE, anchor="middle")
+        c.text((x0 + x1) / 2, y0 + h / 2 - 20, rate, size=V.VALUE, fill=V.INK, weight=700, anchor="middle", middle=True)
+        c.text((x0 + x1) / 2, y0 + h / 2 + 22, note, size=V.NOTE, anchor="middle", middle=True)
 
-    box(20, 240, "DRAM", "128 GB LPDDR5X", DRAM_C)
+    box(V.LEFT, 240, "DRAM", "128 GB LPDDR5X", DRAM_C)
     box(380, 240, "L2 cache", "32 MiB, shared", L2_C)
     box(740, 240, "20 SMs", "Tensor Cores", FP8_C)
     link(272, 368, f"{dram:.0f} GB/s", "spec 273", DRAM_C)
@@ -91,23 +84,23 @@ def fig_memory_path() -> V.Chart:
 
 
 def fig_working_set() -> V.Chart:
-    c = V.Chart(500)
-    x0, x1, yt, yb = 110, 960, 70, 410
+    c = V.Chart(480)
+    x0, x1, yt, yb = V.XY0, V.XY1, 60, 400
     x = lambda mib: x0 + (x1 - x0) * (np.log2(mib) - np.log2(0.8)) / (np.log2(5500) - np.log2(0.8))
     y = V.log(150, 3000, yb, yt)
-    c.legend([("Triad (2 reads, 1 write)", DRAM_C), ("Copy (1 read, 1 write)", L2_C)])
+    c.legend([("Triad (2 reads, 1 write)", DRAM_C), ("Copy (1 read, 1 write)", L2_C)], y=24)
     c.rect(x0, yt, x(L2_MIB) - x0, yb - yt, L2_C, rx=0, opacity=0.07)
     for t, lab in zip([1, 4, 16, 64, 256, 1024, 4096], ["1 MiB", "4 MiB", "16 MiB", "64 MiB", "256 MiB", "1 GiB", "4 GiB"]):
         c.line(x(t), yt, x(t), yb)
-        c.text(x(t), yb + 26, lab, anchor="middle")
+        c.text(x(t), yb + 22, lab, anchor="middle", middle=True)
     for t, lab in zip([200, 500, 1000, 2000], ["200", "500", "1,000", "2,000"]):
         c.line(x0, y(t), x1, y(t))
-        c.text(x0 - 12, y(t) + 5, lab, anchor="end")
+        c.text(x0 - 12, y(t), lab, anchor="end", middle=True)
     c.line(x(L2_MIB), yt, x(L2_MIB), yb, stroke=V.MUTED, width=1.5, dash="2 4")
-    c.text(x(L2_MIB) - 10, yt + 22, "Fits in L2 (32 MiB)", size=V.NOTE, anchor="end")
-    c.text(x(L2_MIB) + 10, yt + 22, "Spills to DRAM", size=V.NOTE)
+    c.text(x(L2_MIB) - 10, yt + 22, "Fits in L2 (32 MiB)", size=V.NOTE, anchor="end", middle=True)
+    c.text(x(L2_MIB) + 10, yt + 22, "Spills to DRAM", size=V.NOTE, middle=True)
     c.line(x0, y(SPEC_DRAM_GBS), x1, y(SPEC_DRAM_GBS), stroke=V.INK, width=2, dash="6 5")
-    c.text(x1, y(SPEC_DRAM_GBS) - 10, "DRAM spec 273 GB/s", size=V.NOTE, fill=V.INK, anchor="end")
+    c.text(x1, y(SPEC_DRAM_GBS) - 14, "DRAM spec 273 GB/s", size=V.NOTE, fill=V.INK, anchor="end", middle=True)
     for kern, color in (("triad", DRAM_C), ("copy", L2_C)):
         rows = [r for r in bw if r["kernel"] == kern]
         xs = [x(int(r["ws_bytes"]) / 2**20) for r in rows]
@@ -118,29 +111,29 @@ def fig_working_set() -> V.Chart:
         c.path(pts, color, width=2.5)
         for px, py in pts:
             c.circle(px, py, 4.5, color, ring_width=1.5)
-    c.text((x0 + x1) / 2, yb + 62, "Working-set size", size=V.AXIS, anchor="middle")
-    c.text(36, (yt + yb) / 2, "Bandwidth (GB/s)", size=V.AXIS, anchor="middle", rotate=-90)
+    c.text((x0 + x1) / 2, yb + 56, "Working-set size", size=V.AXIS, anchor="middle", middle=True)
+    c.text(36, (yt + yb) / 2, "Bandwidth (GB/s)", size=V.AXIS, anchor="middle", rotate=-90, middle=True)
     return c
 
 
 def fig_roofline() -> V.Chart:
-    c = V.Chart(600)
-    x0, x1, yt, yb = 110, 960, 100, 500
+    c = V.Chart(570)
+    x0, x1, yt, yb = V.XY0, V.XY1, 90, 490
     x, y = V.log(0.1, 1e4, x0, x1), V.log(0.05, 1000, yb, yt)
     c.legend([(f"Measured DRAM {dram:.0f} GB/s, BF16 {bf16:.0f} TFLOPS", DRAM_C),
-              (f"Measured L2 {l2:,.0f} GB/s, BF16", L2_C)], y=28)
+              (f"Measured L2 {l2:,.0f} GB/s, BF16", L2_C)], y=24, col=480)
     c.legend([(f"Measured DRAM, FP8 {fp8:.0f} TFLOPS (power-capped)", FP8_C),
-              (f"Spec {SPEC_DRAM_GBS:.0f} GB/s, BF16 {SPEC_BF16_TFLOPS:.0f} TFLOPS", SPEC_C)], y=56)
+              (f"Spec {SPEC_DRAM_GBS:.0f} GB/s, BF16 {SPEC_BF16_TFLOPS:.0f} TFLOPS", SPEC_C)], y=52, col=480)
     for t, lab in zip([0.1, 1, 10, 100, 1e3, 1e4], ["0.1", "1", "10", "100", "1,000", "10,000"]):
         c.line(x(t), yt, x(t), yb)
-        c.text(x(t), yb + 26, lab, anchor="middle")
+        c.text(x(t), yb + 22, lab, anchor="middle", middle=True)
     for t, lab in zip([0.1, 1, 10, 100, 1000], ["0.1", "1", "10", "100", "1,000"]):
         c.line(x0, y(t), x1, y(t))
-        c.text(x0 - 12, y(t) + 5, lab, anchor="end")
-    c.text(x(0.1) + 10, yt + 22, "Tokens per BF16 weight read:", size=V.NOTE)
+        c.text(x0 - 12, y(t), lab, anchor="end", middle=True)
+    c.text(x(0.1) + 10, yt + 22, "Tokens per BF16 weight read:", size=V.NOTE, middle=True)
     for t, lab in ((1, "1 token"), (10, "10"), (100, "100")):
         c.line(x(t), yt + 34, x(t), yb, stroke=V.MUTED, width=1.2, dash="2 4")
-        c.text(x(t) + 8, yt + 52, lab, size=V.NOTE)
+        c.text(x(t) + 8, yt + 52, lab, size=V.NOTE, middle=True)
 
     def roof(bw_gbs, tflops, color, width, dash=None):
         knee = tflops * 1e3 / bw_gbs
@@ -154,10 +147,10 @@ def fig_roofline() -> V.Chart:
     r_dram, r_l2 = bf16 * 1e3 / dram, bf16 * 1e3 / l2
     c.circle(x(r_dram), y(bf16), 7, DRAM_C)
     c.circle(x(r_l2), y(bf16), 7, L2_C)
-    c.text(x(r_dram) + 14, y(bf16) + 30, f"Ridge {r_dram:.0f} FLOP/B", size=V.NOTE, fill=DRAM_C, weight=700)
-    c.text(x(r_l2), y(bf16) - 18, f"Ridge {r_l2:.0f}", size=V.NOTE, fill="#b07800", weight=700, anchor="middle")
-    c.text((x0 + x1) / 2, yb + 62, "Arithmetic intensity (FLOP per byte from memory)", size=V.AXIS, anchor="middle")
-    c.text(36, (yt + yb) / 2, "Attainable TFLOPS", size=V.AXIS, anchor="middle", rotate=-90)
+    c.text(x(r_dram) + 14, y(bf16) + 22, f"Ridge {r_dram:.0f} FLOP/B", size=V.NOTE, fill=DRAM_C, weight=700, middle=True)
+    c.text(x(r_l2) - 12, y(bf16) - 20, f"Ridge {r_l2:.0f}", size=V.NOTE, fill="#b07800", weight=700, anchor="end", middle=True)
+    c.text((x0 + x1) / 2, yb + 56, "Arithmetic intensity (FLOP per byte from memory)", size=V.AXIS, anchor="middle", middle=True)
+    c.text(36, (yt + yb) / 2, "Attainable TFLOPS", size=V.AXIS, anchor="middle", rotate=-90, middle=True)
     return c
 
 

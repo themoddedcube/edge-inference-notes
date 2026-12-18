@@ -55,18 +55,14 @@ for c in CONFIGS:
 
 import svg_charts as V  # noqa: E402
 
-x = V.lin(-3, 4, 290, 900)
-top, row = 58, 52
-c = V.Chart(320)
+x = V.lin(-3, 4, V.X0, V.X1)
+top, row = 52, 52
 bottom = top + row * (len(CONFIGS) - 1)
-for t in range(-3, 5):
-    c.line(x(t), top - 26, x(t), bottom + 26)
-    c.text(x(t), bottom + 52, V.num(t, "+d") if t else "0", anchor="middle")
-c.line(x(0), top - 26, x(0), bottom + 26, stroke=V.INK, width=2, dash="6 5")
-c.text(x(0), top - 34, "BF16", size=V.NOTE, fill=V.INK, anchor="middle")
+c = V.Chart(bottom + 96)
+V.grid_x(c, x, range(-3, 5), top - 26, bottom + 26, fmt=lambda t: V.num(t, "+d") if t else "0")
+V.reference(c, x(0), top - 26, bottom + 26, "BF16")
 V.interval_rows(c, [(LABELS[k], summary[k]["drop"], *summary[k]["drop_ci95"], V.PURPLE) for k in CONFIGS],
-                x, top, row=row, x0=290)
-c.text(x(0.5), bottom + 84, "Drop in success vs BF16, points (left is better, right is worse)", size=V.AXIS,
-       anchor="middle")
+                x, top, row=row)
+V.axis_title(c, bottom + 80, "Drop in success vs BF16, points (left is better, right is worse)")
 c.save(OUT / "pi05-weight-quant-drop.svg")
 print(json.dumps({c_: {k: summary[c_][k] for k in ("drop", "drop_ci95")} for c_ in CONFIGS}, indent=1))

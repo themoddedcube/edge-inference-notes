@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" font-family="Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-<rect width="1000" height="320" fill="#ffffff"/>
-<line x1="290.0" y1="32.0" x2="290.0" y2="240.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<text x="290.0" y="266.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">−3</text>
-<line x1="377.1" y1="32.0" x2="377.1" y2="240.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<text x="377.1" y="266.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">−2</text>
-<line x1="464.3" y1="32.0" x2="464.3" y2="240.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<text x="464.3" y="266.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">−1</text>
-<line x1="551.4" y1="32.0" x2="551.4" y2="240.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<text x="551.4" y="266.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">0</text>
-<line x1="638.6" y1="32.0" x2="638.6" y2="240.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<text x="638.6" y="266.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">+1</text>
-<line x1="725.7" y1="32.0" x2="725.7" y2="240.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<text x="725.7" y="266.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">+2</text>
-<line x1="812.9" y1="32.0" x2="812.9" y2="240.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<text x="812.9" y="266.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">+3</text>
-<line x1="900.0" y1="32.0" x2="900.0" y2="240.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<text x="900.0" y="266.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">+4</text>
-<line x1="551.4" y1="32.0" x2="551.4" y2="240.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
-<text x="551.4" y="24.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">BF16</text>
-<text x="272.0" y="63.0" font-size="15" fill="#0f172a" font-weight="700" text-anchor="end">FP8 (E4M3, per channel)</text>
-<rect x="529.6" y="51.0" width="261.4" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
-<circle cx="660.4" cy="58.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
-<text x="803.1" y="64.0" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start">+1.25</text>
-<text x="272.0" y="115.0" font-size="15" fill="#0f172a" font-weight="700" text-anchor="end">Mixed (NVFP4, 10% FP8)</text>
-<rect x="485.8" y="103.0" width="261.7" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
-<circle cx="616.8" cy="110.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
-<text x="759.5" y="116.0" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start">+0.75</text>
-<text x="272.0" y="167.0" font-size="15" fill="#0f172a" font-weight="700" text-anchor="end">NVFP4</text>
-<rect x="366.2" y="155.0" width="217.9" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
-<circle cx="475.2" cy="162.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
-<text x="596.1" y="168.0" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start">−0.88</text>
-<text x="272.0" y="219.0" font-size="15" fill="#0f172a" font-weight="700" text-anchor="end">INT4 (g128)</text>
-<rect x="431.6" y="207.0" width="239.6" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
-<circle cx="551.4" cy="214.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
-<text x="683.2" y="220.0" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start">+0.00</text>
-<text x="595.0" y="298.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">Drop in success vs BF16, points (left is better, right is worse)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 304" width="1000" height="304" font-family="Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1000" height="304" fill="#ffffff"/>
+<line x1="290.0" y1="26.0" x2="290.0" y2="234.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="290.0" y="256.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-3</text>
+<line x1="377.1" y1="26.0" x2="377.1" y2="234.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="377.1" y="256.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-2</text>
+<line x1="464.3" y1="26.0" x2="464.3" y2="234.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="464.3" y="256.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-1</text>
+<line x1="551.4" y1="26.0" x2="551.4" y2="234.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="551.4" y="256.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0</text>
+<line x1="638.6" y1="26.0" x2="638.6" y2="234.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="638.6" y="256.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+1</text>
+<line x1="725.7" y1="26.0" x2="725.7" y2="234.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="725.7" y="256.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+2</text>
+<line x1="812.9" y1="26.0" x2="812.9" y2="234.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="812.9" y="256.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+3</text>
+<line x1="900.0" y1="26.0" x2="900.0" y2="234.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="900.0" y="256.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+4</text>
+<line x1="551.4" y1="26.0" x2="551.4" y2="234.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="551.4" y="12.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle" dominant-baseline="central">BF16</text>
+<text x="270.0" y="52.0" font-size="15" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">FP8 (E4M3, per channel)</text>
+<rect x="529.6" y="45.0" width="261.4" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="660.4" cy="52.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="803.1" y="52.0" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">+1.25</text>
+<text x="270.0" y="104.0" font-size="15" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Mixed (NVFP4, 10% FP8)</text>
+<rect x="485.8" y="97.0" width="261.7" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="616.8" cy="104.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="759.5" y="104.0" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">+0.75</text>
+<text x="270.0" y="156.0" font-size="15" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">NVFP4</text>
+<rect x="366.2" y="149.0" width="217.9" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="475.2" cy="156.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="596.1" y="156.0" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">-0.88</text>
+<text x="270.0" y="208.0" font-size="15" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">INT4 (g128)</text>
+<rect x="431.6" y="201.0" width="239.6" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="551.4" cy="208.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="683.2" y="208.0" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">+0.00</text>
+<text x="595.0" y="288.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">Drop in success vs BF16, points (left is better, right is worse)</text>
 </svg>
