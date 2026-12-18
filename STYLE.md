@@ -33,6 +33,10 @@ rendered image before publishing.
 
 - **Answer first.** One message per figure; the caption carries the title and takeaway, so there is no
   title inside the figure.
+- **Signs in figures**: plain ASCII `-` and `+`. Figures are images, so they render in the reader's system
+  fonts, and some lack the Unicode minus (it shows as a box).
+- **Alignment**: use the shared layout in `svg_charts.py` (`LEFT`, `LABEL_R`, `X0`/`X1`, `XY0`/`XY1`) and
+  `middle=True` for labels beside marks; check each figure in a browser at blog width before publishing.
 - **Marks**: bars with rounded ends (`rx="3"`), points as dots with a white ring; no error whiskers. Where an
   interval is the point of the figure, draw it as a soft rounded band behind the dot
   (`svg_charts.interval_rows`); otherwise intervals go in the prose or a table.

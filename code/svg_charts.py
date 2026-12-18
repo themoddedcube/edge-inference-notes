@@ -13,9 +13,9 @@ INK, MUTED, GRID, TRACK = "#0f172a", "#64748b", "#e2e8f0", "#eef2f7"
 PURPLE, TEAL, AMBER, PINK, RED, SLATE, LIGHT = "#6250d6", "#0e9aa7", "#eda100", "#e87ba4", "#e5484d", "#475569", "#94a3b8"
 FONT = "Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 W = 1000                          # every figure is 1000 units wide
-LABEL, VALUE, TICK, AXIS, LEGEND, NOTE = 15, 16, 13, 14, 14, 13   # type sizes
+LABEL, VALUE, TICK, AXIS, LEGEND, NOTE = 17, 18, 15, 16, 16, 15   # type sizes (figures display at ~0.7x)
 # Shared layout, so edges line up across figures:
-LEFT = 20                         # legends and group headers start here
+LEFT = 3                          # legends and group headers start here, flush with the page text
 LABEL_R = 270                     # row labels end here (right-aligned)
 X0, X1 = 290, 900                 # plot area of row charts; value labels run to the right of X1
 XY0, XY1 = 110, 960               # plot area of x-y charts (tick labels to the left of XY0)
@@ -73,9 +73,9 @@ class Chart:
         """Rounded squares and labels across the top, from the left margin. col fixes the column width, so
         several legend rows line up."""
         for label, color in items:
-            self.rect(x, y - 8, 16, 16, color, rx=4)
-            self.text(x + 26, y, label, size=LEGEND, fill=INK, middle=True)
-            x += col if col else 26 + 8.2 * len(label) + 34
+            self.rect(x, y - 9, 18, 18, color, rx=4)
+            self.text(x + 28, y, label, size=LEGEND, fill=INK, middle=True)
+            x += col if col else 26 + 0.6 * LEGEND * len(label) + 34
 
     def save(self, path: Path):
         head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {self.h:.0f}" width="{W}" '
