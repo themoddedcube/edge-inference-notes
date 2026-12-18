@@ -2,12 +2,16 @@
 
 !!! abstract "Series: π0.5 at 4 bits"
     **Part 1: 4-bit weights** · [Part 2: activations and harder tasks](pi05-w4a4-harder-tasks.md) ·
-    Part 3: how much 4-bit moves the actions (in progress)
+    [Part 3: 4-bit error vs the model's own noise](pi05-action-noise.md) ·
+    Part 4: NVFP4 or MXFP4 on harder tasks (in progress)
 
 ## Foreword
 
 Vision-language-action models are large for an edge device. π0.5 has about 2.8 billion
-parameters in its linear layers, and at BF16 those weights alone take about 5 GiB. Rounding
+parameters in its linear layers, and at BF16 those weights alone take about 5 GiB. On an edge board
+that size is also time: a layer that processes only a few tokens at once, as π0.5's action expert does,
+runs at the speed weights can be read from memory, not at the speed of its arithmetic
+([Thor's roofline](../baselines/thor-roofline.md)). Rounding
 them to 8 or 4 bits is the obvious way to shrink the model; the question is what it costs the
 robot. On the LIBERO simulation benchmark the answer is nothing that can be measured: with its
 weights in FP8, NVFP4 or INT4, π0.5 succeeds 96.0 to 98.1% of the time against 97.25% for BF16,

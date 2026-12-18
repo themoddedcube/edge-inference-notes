@@ -10,6 +10,11 @@ board actually delivers, then uses those measurements to explain where the time 
 real robot models. Every number links to the script and raw data behind it, and each post
 says how far the evidence goes: a single day's run, or repeated and confirmed.
 
+The thread running through the notes: on an edge board, much of a robot model's work runs
+at the speed its weights can be read from memory, not at the speed of its arithmetic. So a
+useful question is how far a model's bytes can be cut before the robot notices, and each
+series below asks that of one way of cutting them.
+
 ## Notes
 
 <div class="notes-table" markdown>
@@ -17,7 +22,9 @@ says how far the evidence goes: a single day's run, or repeated and confirmed.
 | Section | Note | Summary |
 |---|---|---|
 | Baselines | [Thor's roofline, measured](baselines/thor-roofline.md) | DRAM and L2 bandwidth, GEMM throughput, and the ridge points they imply, against the spec |
-| Quantization | [4-bit weights and π0.5: what LIBERO can and can't tell you](quantization/pi05-weight-quant.md) | Weight-only FP8, NVFP4 and INT4 on π0.5: no drop LIBERO can detect, and why that is a weaker claim than it sounds |
+| π0.5 at 4 bits, part 1 | [4-bit weights and π0.5: what LIBERO can and can't tell you](quantization/pi05-weight-quant.md) | Weight-only FP8, NVFP4 and INT4 on π0.5: no drop LIBERO can detect, and why that is a weaker claim than it sounds |
+| π0.5 at 4 bits, part 2 | [Activations too, and tasks it can fail](quantization/pi05-w4a4-harder-tasks.md) | Weights and activations at 4 bits, on LIBERO and 14 harder tasks: no format distinguishable from BF16 |
+| π0.5 at 4 bits, part 3 | [Its own noise is bigger than 4-bit's error](quantization/pi05-action-noise.md) | 4-bit moves the executed arm actions about half as far as π0.5's own sampling noise; which format to use is still open |
 
 </div>
 
