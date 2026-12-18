@@ -15,33 +15,20 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import matplotlib
+import sys
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "pi05-w4a4"
 OUT = ROOT / "docs" / "assets" / "figures"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 SUITES = ["libero_spatial", "libero_object", "libero_goal", "libero_10"]
 STD = ["nvfp4_dynamic", "nvfp4_static", "mxfp4_rotated", "mxfp4"]
 HARD = ["nvfp4_static", "mxfp4_rotated"]
 LABELS = {"nvfp4_dynamic": "NVFP4, dynamic", "nvfp4_static": "NVFP4, static",
           "mxfp4_rotated": "MXFP4, rotated", "mxfp4": "MXFP4"}
 
-INK, MUTED, GRID, MARK = "#0f172a", "#64748b", "#e2e8f0", "#6250d6"
-plt.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Inter", "Segoe UI", "Helvetica Neue", "Arial", "DejaVu Sans"],
-    "font.size": 10, "text.color": INK, "axes.labelcolor": MUTED,
-    "axes.edgecolor": GRID, "xtick.color": MUTED, "ytick.color": MUTED,
-    "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
-    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
-    "xtick.major.size": 0, "ytick.major.size": 0,
-    "axes.axisbelow": True, "savefig.bbox": "tight", "savefig.pad_inches": 0.08,
-    "svg.fonttype": "path",
-})
 
 
 def read(path: Path) -> np.ndarray:
@@ -103,39 +90,29 @@ for c in HARD:
     summary["harder"][c] = row(ref_h, load_hard(c), boot_hard)
 (DATA / "summary.json").write_text(json.dumps(summary, indent=1))
 
-NV, MX = "#6250d6", "#0e9aa7"
-COLOR = {"nvfp4_dynamic": NV, "nvfp4_static": NV, "mxfp4_rotated": MX, "mxfp4": MX}
-fig, axes = plt.subplots(2, 1, figsize=(7.2, 4.6), sharex=True,
-                         gridspec_kw={"height_ratios": [len(STD), len(HARD)], "hspace": 0.75})
-panels = [("LIBERO's four standard suites", "BF16 succeeds 97.0%; 400 episodes per format", "standard", STD),
-          ("14 harder LIBERO-90 tasks", "BF16 succeeds 58.9%; 630 episodes per format", "harder", HARD)]
-for ax, (title, sub, key, cfgs) in zip(axes, panels):
-    ys = np.arange(len(cfgs))[::-1]
-    for y, c in zip(ys, cfgs):
-        r = summary[key][c]
-        lo, hi = r["drop_ci95"]
-        ax.plot([lo, hi], [y, y], color=COLOR[c], lw=3, solid_capstyle="round", alpha=0.45)
-        ax.plot(r["drop"], y, "o", ms=9, color=COLOR[c], mec="white", mew=2, zorder=3)
-        ax.text(hi + 0.35, y, f"{r['drop']:+.2f}".replace("-", "\u2212"), va="center", color=INK,
-                fontsize=10, fontweight="bold")
-    ax.axvline(0, color=INK, lw=1, ls=(0, (4, 3)), zorder=1)
-    ax.set_yticks(ys, [LABELS[c] for c in cfgs], fontweight="bold", color=INK, fontsize=10.5)
-    ax.set_ylim(-0.7, len(cfgs) - 0.3)
-    ax.annotate(title, xy=(0, 1), xycoords="axes fraction", xytext=(0, 24), textcoords="offset points",
-                fontsize=11.5, fontweight="bold", color=INK, va="bottom")
-    ax.annotate(sub, xy=(0, 1), xycoords="axes fraction", xytext=(0, 8), textcoords="offset points",
-                fontsize=9.5, color=MUTED, va="bottom")
-    ax.grid(axis="y", visible=False)
-    ax.spines["bottom"].set_visible(key == "harder")
-axes[-1].set_xlabel("drop in success vs BF16, points (95% interval)   \u2190 better    worse \u2192",
-                    color=MUTED, fontsize=9.5)
-axes[-1].set_xlim(-8, 12)
-axes[-1].set_xticks(range(-8, 11, 2), [f"{t:+d}".replace("-", "\u2212") if t else "0\nBF16" for t in range(-8, 11, 2)])
-handles = [plt.Line2D([], [], marker="s", ls="", ms=10, color=NV), plt.Line2D([], [], marker="s", ls="", ms=10, color=MX)]
-fig.legend(handles, ["NVFP4 family", "MXFP4 family"], loc="upper left", bbox_to_anchor=(0.01, 0.995), ncol=2,
-           frameon=False, fontsize=10, handletextpad=0.4, columnspacing=1.6)
-fig.subplots_adjust(left=0.2, right=0.96, bottom=0.15, top=0.80)
-OUT.mkdir(parents=True, exist_ok=True)
-fig.savefig(OUT / "pi05-w4a4-drop.svg")
-print(json.dumps({k: {c: {f: v for f, v in r.items() if f != "per_suite"} for c, r in summary[k].items()}
+import svg_charts as V  # noqa: E402
+
+COLOR = {"nvfp4_dynamic": V.PURPLE, "nvfp4_static": V.PURPLE, "mxfp4_rotated": V.TEAL, "mxfp4": V.TEAL}
+x = V.lin(-8, 12, 290, 900)
+row = 52
+c = V.Chart(560)
+c.legend([("NVFP4 family", V.PURPLE), ("MXFP4 family", V.TEAL)])
+panels = [("LIBERO's four standard suites", "BF16 97.0%, 400 episodes per format", "standard", STD, 110),
+          ("14 harder LIBERO-90 tasks", "BF16 58.9%, 630 episodes per format", "harder", HARD, 372)]
+grid_top, grid_bottom = 96, 372 + 12 + row * (len(HARD) - 1) + 26
+for t in range(-8, 13, 2):
+    c.line(x(t), grid_top, x(t), grid_bottom)
+    c.text(x(t), grid_bottom + 26, V.num(t, "+d") if t else "0", anchor="middle")
+c.line(x(0), grid_top, x(0), grid_bottom, stroke=V.INK, width=2, dash="6 5")
+for title, sub, key, cfgs, top in panels:
+    c.rect(20, top - 74, 960, 58, "#ffffff", rx=0)                 # keeps the grid out of the group header
+    c.text(20, top - 50, title, size=V.LABEL + 2, fill=V.INK, weight=700)
+    c.text(20, top - 28, sub, size=V.NOTE)
+    rows = [(LABELS[k], summary[key][k]["drop"], *summary[key][k]["drop_ci95"], COLOR[k]) for k in cfgs]
+    V.interval_rows(c, rows, x, top + 12, row=row, x0=290)
+c.text(x(0) + 8, grid_top + 14, "BF16", size=V.NOTE, fill=V.INK)
+c.text(x(2), grid_bottom + 58, "Drop in success vs BF16, points (left is better, right is worse)", size=V.AXIS,
+       anchor="middle")
+c.save(OUT / "pi05-w4a4-drop.svg")
+print(json.dumps({k: {c_: {f: v for f, v in r.items() if f != "per_suite"} for c_, r in summary[k].items()}
                   for k in summary}, indent=1))

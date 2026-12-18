@@ -26,14 +26,16 @@ already public.
 
 ## Figures
 
-Figures are clean, hand-built SVG written by scripts in `code/` (see `code/pi05_action_noise.py`), in the
+Figures are clean, hand-built SVG drawn through the shared helper `code/svg_charts.py` (fonts, colours, type
+sizes and marks defined once), in the
 style of a designed blog chart rather than a plotting-library default, and get a visual check of the
 rendered image before publishing.
 
 - **Answer first.** One message per figure; the caption carries the title and takeaway, so there is no
   title inside the figure.
-- **Marks**: bars with rounded ends (`rx="3"`), points as plain dots; no error whiskers. Intervals go in
-  the prose or a table next to the figure.
+- **Marks**: bars with rounded ends (`rx="3"`), points as dots with a white ring; no error whiskers. Where an
+  interval is the point of the figure, draw it as a soft rounded band behind the dot
+  (`svg_charts.interval_rows`); otherwise intervals go in the prose or a table.
 - **Labels**: category labels bold in ink (`#0f172a`); value labels bold at the end of the mark; axis
   labels and ticks muted (`#64748b`), saying which direction is better.
 - **Reference lines**: one dashed ink line for the reference (BF16, real time, ...), labelled once in
