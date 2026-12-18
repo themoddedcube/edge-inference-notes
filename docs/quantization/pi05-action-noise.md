@@ -54,7 +54,7 @@ times as far as NVFP4's rounding does. Rotated MXFP4 sits at 0.55 (0.49 to 0.61)
 The pooled figure is dominated by frames where π0.5 itself is uncertain. On a typical frame the margin is
 smaller: NVFP4's distance is about two thirds of the noise distance, and on 73 of the 256 frames (28%) it is
 larger than the noise distance. So 4-bit's error is usually, not always, inside the variation the policy
-already produces. The gripper agrees: the share of frames where 4-bit flips open or close within the
+already produces. The gripper agrees: the number of frames where 4-bit flips open or close within the
 executed steps (56 for NVFP4, 58 for MXFP4) is the same as for two BF16 samples (55).
 
 ## 3. One consistent change: slightly smaller arm commands
@@ -84,7 +84,7 @@ and mostly a gentle shrink, not a scramble.
 | Success, 14 harder tasks (BF16 58.9%) | 59.8% | 57.8% |
 | Arm-action distance vs π0.5's own noise | 0.47 | 0.55 |
 | Arm command size vs BF16 | −2.9% | −2.1% |
-| Task by task (Part 2) | no task-level swings found | swings individual tasks by 10 to 30 points |
+| Task by task (Part 2, a lead) | no task-level swings seen | individual tasks moved by 10 to 30 points |
 | Bits per value | 4.5 (an 8-bit scale per 16 values) | 4.25 (an 8-bit power-of-two scale per 32) |
 | Setup | static activation scales calibrated on sample inputs | no calibration; a Hadamard transform on both operands |
 
@@ -120,8 +120,8 @@ arm movement. Together with Parts 1 and 2, where no loss of success could be det
 sound choice for π0.5 on these benchmarks; that the small error is why success holds fits the data but was
 not tested directly.
 
-**The open question is the format.** NVFP4 and MXFP4 tie on everything measured so far, and differ in
-calibration, storage and how evenly they treat tasks. Part 2 found that the harder-task intervals stay wide
+**The open question is the format.** No measurement so far separates NVFP4 from MXFP4. They differ in
+calibration and storage, and possibly in how evenly they treat tasks. Part 2 found that the harder-task intervals stay wide
 because 14 tasks are too few, not because there are too few trials.
 
 **Next: NVFP4 or MXFP4, on many more hard tasks.** Part 4 tests the two formats on a much larger set of
