@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://themoddedcube.github.io/edge-inference-notes/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://themoddedcube.github.io/edge-inference-notes/baselines/thor-roofline/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://themoddedcube.github.io/edge-inference-notes/quantization/pi05-action-noise/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://themoddedcube.github.io/edge-inference-notes/quantization/pi05-w4a4-harder-tasks/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://themoddedcube.github.io/edge-inference-notes/quantization/pi05-weight-quant/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+</urlset>
