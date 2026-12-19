@@ -25,7 +25,6 @@ cheaper board or a longer battery life.
 
 ## Two ways to shrink it
 
-
 The obvious way is pruning: keep a few of the expert's 18 layers and drop the rest. That cuts both the weights
 and the work, but it also cuts depth, and depth is where a network builds up what it computes.
 
