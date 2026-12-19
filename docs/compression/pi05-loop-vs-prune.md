@@ -5,21 +5,50 @@
     Part 2: closing the gap to the full expert (upcoming) ·
     Part 3: what looping costs in compute on the Thor (upcoming)
 
+## Why shrink a robot's model at all
+
+A robot that acts on its own cannot wait on a data center. It has to react within a fraction of a second, keep
+working when the network drops, and run on a battery from a computer that fits inside it. That is why robot
+models are increasingly run on the robot itself, on boards like NVIDIA's Jetson Thor. The difficulty is that the
+models keep growing. π0.5, a widely used open robot policy, pairs a 3-billion-parameter vision-language model
+(VLM) with an action expert of about 300 million parameters that turns what the VLM sees into motor commands.
+
+The action expert matters more than its size suggests. π0.5 produces actions by denoising: it starts from random
+noise and refines it into a chunk of robot motions over 10 steps, running the whole expert at every step. So for
+every chunk of actions the robot takes, the expert's weights are read from memory 10 times, while the VLM's are
+read once. On a board like the Thor, reading weights is often slower than doing the arithmetic on them: our
+[roofline measurements](../baselines/thor-roofline.md) found that layers working on only a few tokens at a time
+are limited by memory bandwidth, not compute. An action expert with fewer weights reads fewer bytes at every one
+of those 10 steps. That makes it a natural thing to shrink, whether the goal is a faster control loop, a
+cheaper board or a longer battery life.
+
+## Two ways to shrink it
+
+The obvious way is pruning: keep a few of the expert's 18 layers and drop the rest. That cuts both the weights
+and the work, but it also cuts depth, and depth is where a network builds up what it computes.
+
+The other way is looping, also called weight sharing: keep a few blocks and run each of them several times. The
+expert stays 18 passes deep, but those passes reuse a fraction of the weights. The idea is old in language
+models, from the [Universal Transformer](https://arxiv.org/abs/1807.03819) to recent
+[recursive transformers](https://arxiv.org/abs/2410.20672) that loop a few layers, but we know of no
+one who has looped a robot's action expert. It has a clear cost: looping saves weights, not arithmetic. Whether
+that trade is worth making depends on whether the looped expert still acts as well as the original, and on how
+much its extra arithmetic costs on real hardware.
+
+This series takes those questions in order:
+
+1. At the same size, does looping beat pruning? (this part)
+2. Can a looped expert match the original? (Part 2)
+3. Does it actually run faster on the Thor once its extra arithmetic is counted? (Part 3)
+
 ## Foreword
 
-π0.5 turns each camera frame into a chunk of robot actions by running its action expert, an 18-layer
-transformer, once per denoising step, 10 times per chunk. Every one of those runs reads the expert's weights
-again, and [Thor's roofline](../baselines/thor-roofline.md) shows that for layers processing only a few tokens,
-reading weights is what sets the speed. So a smaller expert is worth having. The question this series asks is
-how best to make one.
-
-We tried two ways of keeping one sixth of the expert's weights. Pruning keeps 3 of the 18 layers and drops the
-rest. Looping keeps 3 blocks and runs each of them 6 times, so the expert still makes 18 passes. Both were
-distilled from the original expert, trained twice with different seeds, and given exactly the same number of
-trainable weights. On 58 LIBERO tasks, the looped expert succeeded more often than the pruned one: by 2.6 points
-on LIBERO's four standard suites and by 6.3 points on 18 harder LIBERO-90 tasks. Pruning failed badly on a few
-specific tasks, and looping did not fail that way on any. Neither matched the original expert, and looping does
-6 times the compute of pruning, which this part does not measure.
+We built both: one sixth of the expert's weights, kept either as 3 of its 18 layers (pruned) or as 3 blocks
+each run 6 times (looped). Both were distilled from the original expert, trained twice with different seeds, and
+given exactly the same number of trainable weights. On 58 LIBERO tasks, the looped expert succeeded more often
+than the pruned one: by 2.6 points on LIBERO's four standard suites and by 6.3 points on 18 harder LIBERO-90
+tasks. Pruning failed badly on a few specific tasks, and looping did not fail that way on any. Neither matched
+the original expert, which is where Part 2 picks up.
 
 !!! note "Evidence level"
     Confirmed, in simulation. The test, its task sets and its decision rule were written down before it ran,
@@ -28,7 +57,7 @@ specific tasks, and looping did not fail that way on any. Neither matched the or
     design: the intervals cover which tasks and starting states were drawn, not how much a third training run
     would differ.
 
-## 1. Two ways to keep one sixth of the expert
+## 1. The two experts
 
 π0.5's action expert has 18 layers of width 1,024, with 311.4M weights in its attention and MLP layers. Each
 layer reads the key-value cache of the matching layer of the vision-language model (VLM), which runs once per
