@@ -1,7 +1,7 @@
 # 4-bit weights and π0.5: what LIBERO can and can't tell you
 
 !!! abstract "Series: π0.5 at 4 bits"
-    **Part 1: 4-bit weights** · [Part 2: activations and harder tasks](pi05-w4a4-harder-tasks.md) ·
+    [Prologue: why and how](pi05-4bit-prologue.md) · **Part 1: 4-bit weights** · [Part 2: activations and harder tasks](pi05-w4a4-harder-tasks.md) ·
     [Part 3: 4-bit error vs the model's own noise](pi05-action-noise.md) ·
     Part 4: NVFP4 or MXFP4 on harder tasks (in progress)
 
@@ -18,10 +18,6 @@ weights in FP8, NVFP4 or INT4, π0.5 succeeds 96.0 to 98.1% of the time against 
 and every difference is within noise. That is a weaker statement than "4-bit is safe", because
 LIBERO is nearly solved by π0.5 and cannot see small losses. This note measures the cost and is
 just as careful about what the measurement cannot see.
-
-!!! note "Evidence level"
-    Single run per configuration, on a Jetson AGX Thor. Each result was checked by an
-    independent review that re-derived the numbers from the raw episode logs.
 
 ## 1. What was tested
 

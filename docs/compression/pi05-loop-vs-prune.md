@@ -19,13 +19,6 @@ than the pruned one: by 2.6 points on LIBERO's four standard suites and by 6.3 p
 tasks. Pruning failed badly on a few specific tasks, and looping did not fail that way on any. Neither matched
 the original expert, which is where Part 2 picks up.
 
-!!! note "Evidence level"
-    Confirmed, in simulation. The test, its task sets and its decision rule were written down before it ran,
-    after exploratory runs with one training seed had pointed the same way without settling it. Every number
-    was re-derived from the raw episode logs by an independent review. The scope is two training runs per
-    design: the intervals cover which tasks and starting states were drawn, not how much a third training run
-    would differ.
-
 ## 1. The two experts
 
 π0.5's action expert has 18 layers of width 1,024, with 311.4M weights in its attention and MLP layers. Each

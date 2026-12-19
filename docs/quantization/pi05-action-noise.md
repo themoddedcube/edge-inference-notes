@@ -1,7 +1,7 @@
 # 4-bit π0.5, part 3: its own noise is bigger than 4-bit's error
 
 !!! abstract "Series: π0.5 at 4 bits"
-    [Part 1: 4-bit weights](pi05-weight-quant.md) ·
+    [Prologue: why and how](pi05-4bit-prologue.md) · [Part 1: 4-bit weights](pi05-weight-quant.md) ·
     [Part 2: activations and harder tasks](pi05-w4a4-harder-tasks.md) ·
     **Part 3: 4-bit error vs the model's own noise** ·
     Part 4: NVFP4 or MXFP4 on harder tasks (in progress)
@@ -17,12 +17,6 @@ lands about half as far from BF16 as a second BF16 sample does (0.47 of the dist
 0.43 to 0.51), and rotated MXFP4 about the same (0.55). 4-bit does leave one consistent mark: it makes
 arm commands about 3% smaller, which FP8 does not. The post closes on the question the series now
 turns to: which 4-bit format to use.
-
-!!! note "Evidence level"
-    Confirmed, offline. An earlier exploratory run on 64 recorded observations found the same
-    pattern; this test was written down in advance, run on 256 new observations, and checked by an
-    independent review that re-derived every number from the raw actions. It measures actions, not
-    closed-loop success.
 
 ## 1. What was measured
 

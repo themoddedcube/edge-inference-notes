@@ -1,7 +1,7 @@
 # 4-bit π0.5, part 2: activations too, and tasks it can fail
 
 !!! abstract "Series: π0.5 at 4 bits"
-    [Part 1: 4-bit weights](pi05-weight-quant.md) · **Part 2: activations and harder tasks** ·
+    [Prologue: why and how](pi05-4bit-prologue.md) · [Part 1: 4-bit weights](pi05-weight-quant.md) · **Part 2: activations and harder tasks** ·
     [Part 3: 4-bit error vs the model's own noise](pi05-action-noise.md) ·
     Part 4: NVFP4 or MXFP4 on harder tasks (in progress)
 
@@ -15,10 +15,6 @@ standard suites against 97.0% for BF16, which is no more than a reseeded BF16 ru
 harder tasks where BF16 itself fails 4 times in 10, NVFP4 succeeds 59.8% and rotated MXFP4
 57.8%, against 58.9% for BF16. No format is distinguishable from BF16, but on the harder tasks
 the data still allow a loss of 4 to 9 points.
-
-!!! note "Evidence level"
-    Single run per configuration, on a Jetson AGX Thor. Each result was checked by an
-    independent review that re-derived the numbers from the raw episode logs.
 
 ## 1. What was tested
 

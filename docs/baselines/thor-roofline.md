@@ -10,11 +10,6 @@ measurements. The result changes where the memory-bound region ends.
 [Roofline at Batch Size 1](https://rhuangx.github.io/Physical-AI-Inference/gpu-fundamentals/roofline-batch-1.html)
 in the Physical AI Inference series.)
 
-!!! note "Evidence level"
-    Single day of runs on a Jetson AGX Thor, each point the median of at least 100 timed
-    samples. Each result was checked by an independent review that re-derived the numbers
-    from the raw measurements.
-
 ## 1. Spec against measured
 
 ### 1.1 The setup

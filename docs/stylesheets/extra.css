@@ -164,7 +164,11 @@
 .md-typeset table:not([class]) tbody tr:hover { background-color: var(--ein-surface); box-shadow: none; }
 .md-typeset table:not([class]) td:first-child { font-weight: 600; white-space: nowrap; }
 .md-typeset .notes-table td:last-child { color: var(--ein-muted); }
-.md-typeset .notes-table td:nth-child(2) { white-space: nowrap; }
+.md-typeset .notes-table table { table-layout: fixed; width: 100%; }
+.md-typeset .notes-table th:nth-child(1) { width: 24%; }
+.md-typeset .notes-table th:nth-child(2) { width: 36%; }
+.md-typeset .notes-table th:nth-child(3) { width: 40%; }
+.md-typeset .notes-table table:not([class]) td:first-child { white-space: normal; }
 @media screen and (max-width: 44.9375em) {
   .md-typeset table:not([class]) td:first-child { white-space: normal; }
 }
