@@ -101,15 +101,19 @@ def log(d0, d1, r0, r1):
     return lambda v: r0 + (r1 - r0) * (math.log10(v) - a) / (b - a)
 
 
-def interval_rows(c: Chart, rows, x, top, row=52, band=14):
+def interval_rows(c: Chart, rows, x, top, row=52, band=14, value_side="right"):
     """Estimate-with-interval rows: a soft rounded band for the 95% interval, a dot for the estimate, the value in
-    bold. rows = [(label, value, lo, hi, color)], row centres at top, top + row, ..."""
+    bold beside the band (value_side "left" when the bands end at the reference line). rows = [(label, value, lo, hi,
+    color)], row centres at top, top + row, ..."""
     for k, (label, v, lo, hi, color) in enumerate(rows):
         y = top + k * row
         c.text(LABEL_R, y, label, size=LABEL, fill=INK, weight=700, anchor="end", middle=True)
         c.rect(x(lo), y - band / 2, x(hi) - x(lo), band, color, rx=band / 2, opacity=0.28)
         c.circle(x(v), y, 7.5, color)
-        c.text(x(hi) + 12, y, num(v, "+.2f"), size=VALUE, fill=INK, weight=700, middle=True)
+        if value_side == "left":
+            c.text(x(lo) - 12, y, num(v, "+.2f"), size=VALUE, fill=INK, weight=700, anchor="end", middle=True)
+        else:
+            c.text(x(hi) + 12, y, num(v, "+.2f"), size=VALUE, fill=INK, weight=700, middle=True)
     return top + (len(rows) - 1) * row
 
 

@@ -1,0 +1,125 @@
+{
+ "standard_suites": {
+  "tasks": 40,
+  "trials_per_task": 20,
+  "success_pct": {
+   "original": 97.25,
+   "looped_seed0": 96.88,
+   "looped_seed1": 94.75,
+   "pruned_seed0": 92.75,
+   "pruned_seed1": 93.75
+  },
+  "looped_minus_pruned": {
+   "points": 2.56,
+   "ci95": [
+    0.38,
+    4.88
+   ]
+  },
+  "looped_minus_pruned_per_seed": {
+   "0": {
+    "points": 4.12,
+    "ci95": [
+     0.75,
+     8.0
+    ]
+   },
+   "1": {
+    "points": 1.0,
+    "ci95": [
+     -2.75,
+     4.5
+    ]
+   }
+  },
+  "vs_original": {
+   "looped": {
+    "points": -1.44,
+    "ci95": [
+     -3.25,
+     0.56
+    ]
+   },
+   "pruned": {
+    "points": -4.0,
+    "ci95": [
+     -6.44,
+     -1.62
+    ]
+   }
+  },
+  "pruned_15_points_below_looped_at_both_seeds": [
+   "libero_goal #0: open the middle drawer of the cabinet"
+  ],
+  "looped_15_points_below_pruned_at_both_seeds": [],
+  "median_steps_of_successes": {
+   "original": 126.5,
+   "looped_seed0": 128.0,
+   "looped_seed1": 126.5,
+   "pruned_seed0": 125.0,
+   "pruned_seed1": 132.5
+  }
+ },
+ "libero_90_18": {
+  "tasks": 18,
+  "trials_per_task": 40,
+  "success_pct": {
+   "original": 90.14,
+   "looped_seed0": 89.03,
+   "looped_seed1": 84.17,
+   "pruned_seed0": 80.83,
+   "pruned_seed1": 79.72
+  },
+  "looped_minus_pruned": {
+   "points": 6.32,
+   "ci95": [
+    1.39,
+    12.08
+   ]
+  },
+  "looped_minus_pruned_per_seed": {
+   "0": {
+    "points": 8.19,
+    "ci95": [
+     2.64,
+     14.44
+    ]
+   },
+   "1": {
+    "points": 4.44,
+    "ci95": [
+     -3.61,
+     12.92
+    ]
+   }
+  },
+  "vs_original": {
+   "looped": {
+    "points": -3.54,
+    "ci95": [
+     -7.92,
+     0.07
+    ]
+   },
+   "pruned": {
+    "points": -9.86,
+    "ci95": [
+     -17.22,
+     -3.61
+    ]
+   }
+  },
+  "pruned_15_points_below_looped_at_both_seeds": [
+   "libero_90 #56: pick up the butter and put it in the tray",
+   "libero_90 #82: pick up the book and place it in the left compartment of the caddy"
+  ],
+  "looped_15_points_below_pruned_at_both_seeds": [],
+  "median_steps_of_successes": {
+   "original": 157.0,
+   "looped_seed0": 171.0,
+   "looped_seed1": 167.0,
+   "pruned_seed0": 156.0,
+   "pruned_seed1": 175.5
+  }
+ }
+}
