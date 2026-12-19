@@ -69,7 +69,7 @@ chunk. Each layer also has adaptive norms that depend on the denoising step.
 | Looped | 3 blocks, each run 6 times | 51.9M | 70.8M | 18 |
 | Pruned | layers 5, 11 and 17 of the original | 51.9M | 70.8M | 3 |
 
-In the looped expert, pass $i$ uses block $i \bmod 3$ and still reads the VLM cache of layer $i$, so the weights
+In the looped expert, pass *i* uses block *i* mod 3 and still reads the VLM cache of layer *i*, so the weights
 are shared but every pass sees a different depth of the VLM. Each block starts as the average of the 6 layers it
 replaces, and so does its one set of adaptive norms, which all 6 of its passes share. The pruned expert keeps 3
 original layers, with their own norms, and reads VLM layers 5, 11 and 17. Both designs store and train the same
@@ -125,11 +125,13 @@ its pruned counterpart (1.0 and 4.4 points) has intervals that include zero.
 Most of the difference sits in a few tasks. On three of the 58, the pruned expert succeeded at least 15 points
 less often than the looped one, at both seeds:
 
-| Task | Looped, seed 0 / 1 | Pruned, seed 0 / 1 | Original |
+| Task | Looped (seed 0 / 1) | Pruned (seed 0 / 1) | Original |
 |---|---|---|---|
-| Pick up the butter and put it in the tray (LIBERO-90) | 75.0 / 72.5 | 45.0 / 27.5 | 82.5 |
-| Pick up the book and place it in the left compartment of the caddy (LIBERO-90) | 45.0 / 47.5 | 22.5 / 7.5 | 45.0 |
-| Open the middle drawer of the cabinet (goal suite) | 100 / 95 | 85 / 75 | 100 |
+| Butter into the tray (LIBERO-90) | 75 / 73 | 45 / 28 | 83 |
+| Book into the caddy's left compartment (LIBERO-90) | 45 / 48 | 23 / 8 | 45 |
+| Open the middle drawer (goal suite) | 100 / 95 | 85 / 75 | 100 |
+
+Success in percent, rounded.
 
 On no task was the reverse true. The first two are outright breakdowns, at both seeds. The third is a smaller,
 consistent deficit. Without the two LIBERO-90 tasks, the LIBERO-90 gap shrinks to about 2.8 points. So the
@@ -187,6 +189,6 @@ the 6 times more compute costs on the Thor, which decides whether the smaller ex
 
 | What | Where |
 |---|---|
-| Every episode: model, task, starting state, success and step count (7,600 rows) | [`data/pi05-loop-vs-prune/episodes.csv`](https://github.com/themoddedcube/edge-inference-notes/blob/main/data/pi05-loop-vs-prune/episodes.csv) |
-| Intervals, per-task comparisons and figures | [`code/pi05_loop_vs_prune.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_loop_vs_prune.py) |
-| Building, distilling and serving the students (`loop3_r0_sn` is the looped expert, `pruned` the pruned one) | [`code/pi05_looped_expert.py`](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_looped_expert.py) |
+| Every episode: model, task, starting state, success, steps (7,600 rows) | [episodes.csv](https://github.com/themoddedcube/edge-inference-notes/blob/main/data/pi05-loop-vs-prune/episodes.csv) |
+| Intervals, per-task comparisons, figures | [pi05_loop_vs_prune.py](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_loop_vs_prune.py) |
+| Building, distilling and serving the students (looped: `loop3_r0_sn`) | [pi05_looped_expert.py](https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_looped_expert.py) |
