@@ -60,6 +60,7 @@ nav:
       - "Part 1: 4-bit weights": quantization/pi05-weight-quant.md
       - "Part 2: activations and harder tasks": quantization/pi05-w4a4-harder-tasks.md
       - "Part 3: 4-bit error vs the model's own noise": quantization/pi05-action-noise.md
+      - "Part 4: NVFP4 or MXFP4 on 1,200 perturbed tasks": quantization/pi05-nvfp4-vs-mxfp4.md
   - "Series: Shrinking π0.5's action expert":
       - "Prologue: why and how": compression/pi05-shrinking-expert-prologue.md
       - "Part 1: sharing layers vs dropping them": compression/pi05-loop-vs-prune.md

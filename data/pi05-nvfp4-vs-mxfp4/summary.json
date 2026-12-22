@@ -1,0 +1,435 @@
+{
+ "episodes_per_model": 1200,
+ "original_tasks": 40,
+ "success_pct": {
+  "bf16": 85.5,
+  "nvfp4": 86.08,
+  "mxfp4_rotated": 84.5
+ },
+ "nvfp4_minus_mxfp4": {
+  "points": 1.58,
+  "n": 1200,
+  "ci95": [
+   -0.9,
+   4.27
+  ],
+  "ci90": [
+   -0.49,
+   3.83
+  ]
+ },
+ "only_nvfp4_succeeds": 61,
+ "only_mxfp4_succeeds": 42,
+ "nvfp4_minus_mxfp4_by_category": {
+  "Background Textures": {
+   "points": 2.5,
+   "n": 120,
+   "ci95": [
+    -1.82,
+    7.89
+   ],
+   "ci90": [
+    -0.94,
+    6.9
+   ]
+  },
+  "Camera Viewpoints": {
+   "points": 1.08,
+   "n": 185,
+   "ci95": [
+    -7.07,
+    9.64
+   ],
+   "ci90": [
+    -5.69,
+    8.15
+   ]
+  },
+  "Language Instructions": {
+   "points": 2.66,
+   "n": 188,
+   "ci95": [
+    -1.08,
+    6.86
+   ],
+   "ci90": [
+    -0.52,
+    6.04
+   ]
+  },
+  "Light Conditions": {
+   "points": -0.75,
+   "n": 133,
+   "ci95": [
+    -5.65,
+    3.76
+   ],
+   "ci90": [
+    -4.76,
+    2.9
+   ]
+  },
+  "Objects Layout": {
+   "points": 0.0,
+   "n": 200,
+   "ci95": [
+    -5.85,
+    6.44
+   ],
+   "ci90": [
+    -4.93,
+    5.38
+   ]
+  },
+  "Robot Initial States": {
+   "points": 0.0,
+   "n": 179,
+   "ci95": [
+    -6.77,
+    6.63
+   ],
+   "ci90": [
+    -5.56,
+    5.56
+   ]
+  },
+  "Sensor Noise": {
+   "points": 5.13,
+   "n": 195,
+   "ci95": [
+    -1.0,
+    11.73
+   ],
+   "ci90": [
+    0.0,
+    10.5
+   ]
+  }
+ },
+ "nvfp4_minus_mxfp4_by_suite": {
+  "libero_spatial": {
+   "points": 2.67,
+   "n": 300,
+   "ci95": [
+    -1.37,
+    7.19
+   ],
+   "ci90": [
+    -0.73,
+    6.4
+   ]
+  },
+  "libero_object": {
+   "points": 1.0,
+   "n": 300,
+   "ci95": [
+    -2.7,
+    4.86
+   ],
+   "ci90": [
+    -2.11,
+    4.21
+   ]
+  },
+  "libero_goal": {
+   "points": 0.33,
+   "n": 300,
+   "ci95": [
+    -4.98,
+    6.44
+   ],
+   "ci90": [
+    -4.24,
+    5.41
+   ]
+  },
+  "libero_10": {
+   "points": 2.33,
+   "n": 300,
+   "ci95": [
+    -3.5,
+    9.64
+   ],
+   "ci90": [
+    -2.66,
+    8.31
+   ]
+  }
+ },
+ "success_by_category": {
+  "Background Textures": {
+   "bf16": 93.33,
+   "nvfp4": 97.5,
+   "mxfp4_rotated": 95.0
+  },
+  "Camera Viewpoints": {
+   "bf16": 78.38,
+   "nvfp4": 79.46,
+   "mxfp4_rotated": 78.38
+  },
+  "Language Instructions": {
+   "bf16": 89.36,
+   "nvfp4": 87.77,
+   "mxfp4_rotated": 85.11
+  },
+  "Light Conditions": {
+   "bf16": 87.22,
+   "nvfp4": 96.24,
+   "mxfp4_rotated": 96.99
+  },
+  "Objects Layout": {
+   "bf16": 82.5,
+   "nvfp4": 82.0,
+   "mxfp4_rotated": 82.0
+  },
+  "Robot Initial States": {
+   "bf16": 78.21,
+   "nvfp4": 75.42,
+   "mxfp4_rotated": 75.42
+  },
+  "Sensor Noise": {
+   "bf16": 92.31,
+   "nvfp4": 90.77,
+   "mxfp4_rotated": 85.64
+  }
+ },
+ "vs_bf16": {
+  "nvfp4": {
+   "points": 0.58,
+   "n": 1200,
+   "ci95": [
+    -2.0,
+    3.27
+   ],
+   "ci90": [
+    -1.61,
+    2.82
+   ]
+  },
+  "mxfp4_rotated": {
+   "points": -1.0,
+   "n": 1200,
+   "ci95": [
+    -3.79,
+    1.71
+   ],
+   "ci90": [
+    -3.33,
+    1.27
+   ]
+  }
+ },
+ "without_repeats": {
+  "tasks": 1156,
+  "nvfp4_minus_mxfp4": {
+   "points": 1.56,
+   "n": 1156,
+   "ci95": [
+    -1.01,
+    4.29
+   ],
+   "ci90": [
+    -0.58,
+    3.84
+   ]
+  },
+  "nvfp4_minus_bf16": {
+   "points": -0.17,
+   "n": 1156,
+   "ci95": [
+    -2.49,
+    2.22
+   ],
+   "ci90": [
+    -2.11,
+    1.82
+   ]
+  },
+  "mxfp4_rotated_minus_bf16": {
+   "points": -1.73,
+   "n": 1156,
+   "ci95": [
+    -4.36,
+    0.76
+   ],
+   "ci90": [
+    -3.94,
+    0.34
+   ]
+  }
+ },
+ "minus_bf16_by_category": {
+  "nvfp4": {
+   "Background Textures": {
+    "points": 4.17,
+    "n": 120,
+    "ci95": [
+     -3.15,
+     12.77
+    ],
+    "ci90": [
+     -1.89,
+     11.02
+    ]
+   },
+   "Camera Viewpoints": {
+    "points": 1.08,
+    "n": 185,
+    "ci95": [
+     -4.76,
+     7.22
+    ],
+    "ci90": [
+     -3.74,
+     6.15
+    ]
+   },
+   "Language Instructions": {
+    "points": -1.6,
+    "n": 188,
+    "ci95": [
+     -5.06,
+     1.13
+    ],
+    "ci90": [
+     -4.42,
+     0.6
+    ]
+   },
+   "Light Conditions": {
+    "points": 9.02,
+    "n": 133,
+    "ci95": [
+     -3.7,
+     24.32
+    ],
+    "ci90": [
+     -2.38,
+     21.43
+    ]
+   },
+   "Objects Layout": {
+    "points": -0.5,
+    "n": 200,
+    "ci95": [
+     -5.05,
+     4.46
+    ],
+    "ci90": [
+     -4.31,
+     3.57
+    ]
+   },
+   "Robot Initial States": {
+    "points": -2.79,
+    "n": 179,
+    "ci95": [
+     -9.63,
+     4.26
+    ],
+    "ci90": [
+     -8.56,
+     3.05
+    ]
+   },
+   "Sensor Noise": {
+    "points": -1.54,
+    "n": 195,
+    "ci95": [
+     -7.77,
+     4.21
+    ],
+    "ci90": [
+     -6.67,
+     3.31
+    ]
+   }
+  },
+  "mxfp4_rotated": {
+   "Background Textures": {
+    "points": 1.67,
+    "n": 120,
+    "ci95": [
+     -6.19,
+     9.77
+    ],
+    "ci90": [
+     -4.84,
+     8.26
+    ]
+   },
+   "Camera Viewpoints": {
+    "points": 0.0,
+    "n": 185,
+    "ci95": [
+     -8.02,
+     7.57
+    ],
+    "ci90": [
+     -6.7,
+     6.42
+    ]
+   },
+   "Language Instructions": {
+    "points": -4.26,
+    "n": 188,
+    "ci95": [
+     -8.81,
+     -0.99
+    ],
+    "ci90": [
+     -8.02,
+     -1.18
+    ]
+   },
+   "Light Conditions": {
+    "points": 9.77,
+    "n": 133,
+    "ci95": [
+     -1.35,
+     23.73
+    ],
+    "ci90": [
+     0.0,
+     21.17
+    ]
+   },
+   "Objects Layout": {
+    "points": -0.5,
+    "n": 200,
+    "ci95": [
+     -5.14,
+     3.8
+    ],
+    "ci90": [
+     -4.29,
+     3.05
+    ]
+   },
+   "Robot Initial States": {
+    "points": -2.79,
+    "n": 179,
+    "ci95": [
+     -10.67,
+     5.03
+    ],
+    "ci90": [
+     -9.33,
+     3.76
+    ]
+   },
+   "Sensor Noise": {
+    "points": -6.67,
+    "n": 195,
+    "ci95": [
+     -13.66,
+     0.0
+    ],
+    "ci90": [
+     -12.44,
+     -1.05
+    ]
+   }
+  }
+ }
+}

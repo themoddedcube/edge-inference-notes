@@ -3,7 +3,7 @@
 !!! abstract "Series: π0.5 at 4 bits"
     [Prologue: why and how](pi05-4bit-prologue.md) · [Part 1: 4-bit weights](pi05-weight-quant.md) · **Part 2: activations and harder tasks** ·
     [Part 3: 4-bit error vs the model's own noise](pi05-action-noise.md) ·
-    Part 4: NVFP4 or MXFP4 on harder tasks (in progress)
+    [Part 4: NVFP4 or MXFP4 on 1,200 perturbed tasks](pi05-nvfp4-vs-mxfp4.md)
 
 ## Foreword
 

@@ -4,7 +4,7 @@
     [Prologue: why and how](pi05-4bit-prologue.md) · [Part 1: 4-bit weights](pi05-weight-quant.md) ·
     [Part 2: activations and harder tasks](pi05-w4a4-harder-tasks.md) ·
     **Part 3: 4-bit error vs the model's own noise** ·
-    Part 4: NVFP4 or MXFP4 on harder tasks (in progress)
+    [Part 4: NVFP4 or MXFP4 on 1,200 perturbed tasks](pi05-nvfp4-vs-mxfp4.md)
 
 ## Foreword
 
@@ -118,7 +118,7 @@ not tested directly.
 calibration and storage, and possibly in how evenly they treat tasks. Part 2 found that the harder-task intervals stay wide
 because 14 tasks are too few, not because there are too few trials.
 
-**Next: NVFP4 or MXFP4, on many more hard tasks.** Part 4 tests the two formats on a much larger set of
+**Next: NVFP4 or MXFP4, on many more hard tasks.** [Part 4](pi05-nvfp4-vs-mxfp4.md) tests the two formats on a much larger set of
 tasks π0.5 can fail, enough to say whether one is better or whether they are equivalent within a few points,
 and whether MXFP4's task-to-task swings are real.
 

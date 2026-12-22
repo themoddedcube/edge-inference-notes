@@ -4,7 +4,7 @@
     **Prologue: why and how** · [Part 1: 4-bit weights](pi05-weight-quant.md) ·
     [Part 2: activations and harder tasks](pi05-w4a4-harder-tasks.md) ·
     [Part 3: 4-bit error vs the model's own noise](pi05-action-noise.md) ·
-    Part 4: NVFP4 or MXFP4 on harder tasks (in progress)
+    [Part 4: NVFP4 or MXFP4 on 1,200 perturbed tasks](pi05-nvfp4-vs-mxfp4.md)
 
 ## Why fewer bits
 
@@ -50,7 +50,7 @@ tasks where π0.5 fails more often, and, offline, how far 4-bit moves the robot'
    LIBERO and 14 harder tasks: no format distinguishable from BF16.
 3. [Part 3: 4-bit error vs the model's own noise](pi05-action-noise.md). 4-bit moves the executed arm actions
    about half as far as π0.5's own sampling noise.
-4. Part 4 (in progress): NVFP4 or MXFP4, compared across many perturbed versions of LIBERO's tasks.
+4. [Part 4](pi05-nvfp4-vs-mxfp4.md): NVFP4 or MXFP4, compared across 1,200 perturbed versions of LIBERO's tasks.
 
 Everything runs on one π0.5 checkpoint, in simulation, with the 4-bit formats simulated in software. Every
 result links to the episode logs and the code that produced it.
