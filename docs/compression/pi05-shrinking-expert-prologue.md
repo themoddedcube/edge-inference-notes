@@ -3,7 +3,7 @@
 !!! abstract "Series: Shrinking π0.5's action expert"
     **Prologue: why and how** ·
     [Part 1: sharing layers vs dropping them](pi05-loop-vs-prune.md) ·
-    Part 2: closing the gap to the full expert (upcoming) ·
+    [Part 2: closing the gap to the full expert](pi05-looped-expert-part2.md) ·
     Part 3: what looping costs in compute on the Thor (upcoming)
 
 ## Why shrink a robot's model at all
@@ -45,7 +45,7 @@ much its extra arithmetic costs on real hardware.
 This series takes those questions in order:
 
 1. At the same size, does looping beat pruning? ([Part 1](pi05-loop-vs-prune.md))
-2. Can a looped expert match the original? (Part 2)
+2. Can a looped expert match the original? ([Part 2](pi05-looped-expert-part2.md))
 3. Does it actually run faster on the Thor once its extra arithmetic is counted? (Part 3)
 
 ## What is coming

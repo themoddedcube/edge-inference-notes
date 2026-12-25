@@ -64,3 +64,4 @@ nav:
   - "Series: Shrinking π0.5's action expert":
       - "Prologue: why and how": compression/pi05-shrinking-expert-prologue.md
       - "Part 1: sharing layers vs dropping them": compression/pi05-loop-vs-prune.md
+      - "Part 2: closing the gap to the full expert": compression/pi05-looped-expert-part2.md

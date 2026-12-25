@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 266" width="1000" height="266" font-family="Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1000" height="266" fill="#ffffff"/>
+<rect x="556.9" y="40.0" width="228.8" height="156.0" rx="0" fill="#eef0f3"/>
+<line x1="290.0" y1="40.0" x2="290.0" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="290.0" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-10</text>
+<line x1="366.2" y1="40.0" x2="366.2" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="366.2" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-8</text>
+<line x1="442.5" y1="40.0" x2="442.5" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="442.5" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-6</text>
+<line x1="518.8" y1="40.0" x2="518.8" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="518.8" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-4</text>
+<line x1="595.0" y1="40.0" x2="595.0" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="595.0" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-2</text>
+<line x1="671.2" y1="40.0" x2="671.2" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="671.2" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0</text>
+<line x1="747.5" y1="40.0" x2="747.5" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="747.5" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+2</text>
+<line x1="823.8" y1="40.0" x2="823.8" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="823.8" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+4</text>
+<line x1="900.0" y1="40.0" x2="900.0" y2="196.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="900.0" y="218.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+6</text>
+<line x1="671.2" y1="40.0" x2="671.2" y2="196.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="671.2" y="26.0" font-size="15" fill="#0f172a" font-weight="400" text-anchor="middle" dominant-baseline="central">Original (85.5%)</text>
+<text x="270.0" y="66.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Per-pass norms</text>
+<rect x="522.9" y="59.0" width="217.7" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="633.1" cy="66.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="752.6" y="66.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">-1.00</text>
+<text x="270.0" y="118.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Per-pass norms + adapters</text>
+<rect x="459.7" y="111.0" width="239.4" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="582.4" cy="118.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="711.1" y="118.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">-2.33</text>
+<text x="270.0" y="170.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Tied norms (part 1)</text>
+<rect x="390.6" y="163.0" width="219.2" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="502.7" cy="170.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="621.9" y="170.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">-4.42</text>
+<text x="595.0" y="250.0" font-size="16" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">Change in success vs the original expert, points (left is worse; shaded: within 3)</text>
+</svg>

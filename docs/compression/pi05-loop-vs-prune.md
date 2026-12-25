@@ -3,7 +3,7 @@
 !!! abstract "Series: Shrinking π0.5's action expert"
     [Prologue: why and how](pi05-shrinking-expert-prologue.md) ·
     **Part 1: sharing layers vs dropping them** ·
-    Part 2: closing the gap to the full expert (upcoming) ·
+    [Part 2: closing the gap to the full expert](pi05-looped-expert-part2.md) ·
     Part 3: what looping costs in compute on the Thor (upcoming)
 
 The [prologue](pi05-shrinking-expert-prologue.md) explains why π0.5's action expert is worth shrinking and the two
