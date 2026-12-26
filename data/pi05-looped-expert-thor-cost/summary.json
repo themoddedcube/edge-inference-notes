@@ -1,0 +1,490 @@
+{
+ "time_ratio_vs_original": {
+  "eager": {
+   "tied_norms": {
+    "session": "E15",
+    "order1": {
+     "ratio": 1.0,
+     "ci95": [
+      0.997,
+      1.005
+     ],
+     "ms": [
+      233.5,
+      233.4
+     ],
+     "board_energy_ratio": 1.006
+    },
+    "order2": {
+     "ratio": 0.989,
+     "ci95": [
+      0.986,
+      0.994
+     ],
+     "ms": [
+      232.4,
+      235.0
+     ],
+     "board_energy_ratio": 1.006
+    },
+    "mean_ratio": 0.994
+   },
+   "per_pass_norms": {
+    "session": "E17",
+    "order1": {
+     "ratio": 1.012,
+     "ci95": [
+      1.009,
+      1.016
+     ],
+     "ms": [
+      231.2,
+      228.4
+     ],
+     "board_energy_ratio": 1.005
+    },
+    "order2": {
+     "ratio": 1.011,
+     "ci95": [
+      1.008,
+      1.014
+     ],
+     "ms": [
+      231.4,
+      229.0
+     ],
+     "board_energy_ratio": 1.014
+    },
+    "mean_ratio": 1.011
+   },
+   "per_pass_norms_folded": {
+    "session": "E17",
+    "order1": {
+     "ratio": 1.078,
+     "ci95": [
+      1.074,
+      1.082
+     ],
+     "ms": [
+      246.3,
+      228.4
+     ],
+     "board_energy_ratio": 0.985
+    },
+    "order2": {
+     "ratio": 1.087,
+     "ci95": [
+      1.084,
+      1.089
+     ],
+     "ms": [
+      248.8,
+      229.0
+     ],
+     "board_energy_ratio": 0.983
+    },
+    "mean_ratio": 1.083
+   },
+   "original_folded": {
+    "session": "E17",
+    "order1": {
+     "ratio": 1.061,
+     "ci95": [
+      1.058,
+      1.065
+     ],
+     "ms": [
+      242.4,
+      228.4
+     ],
+     "board_energy_ratio": 0.975
+    },
+    "order2": {
+     "ratio": 1.067,
+     "ci95": [
+      1.065,
+      1.07
+     ],
+     "ms": [
+      244.4,
+      229.0
+     ],
+     "board_energy_ratio": 0.99
+    },
+    "mean_ratio": 1.064
+   },
+   "pruned": {
+    "session": "E15",
+    "order1": {
+     "ratio": 0.572,
+     "ci95": [
+      0.57,
+      0.575
+     ],
+     "ms": [
+      133.6,
+      233.4
+     ],
+     "board_energy_ratio": 0.702
+    },
+    "order2": {
+     "ratio": 0.572,
+     "ci95": [
+      0.57,
+      0.574
+     ],
+     "ms": [
+      134.3,
+      235.0
+     ],
+     "board_energy_ratio": 0.703
+    },
+    "mean_ratio": 0.572
+   }
+  },
+  "compiled": {
+   "tied_norms": {
+    "session": "E15",
+    "order1": {
+     "ratio": 0.881,
+     "ci95": [
+      0.877,
+      0.885
+     ],
+     "ms": [
+      117.6,
+      133.5
+     ],
+     "board_energy_ratio": 0.912
+    },
+    "order2": {
+     "ratio": 0.886,
+     "ci95": [
+      0.884,
+      0.889
+     ],
+     "ms": [
+      118.4,
+      133.6
+     ],
+     "board_energy_ratio": 0.913
+    },
+    "mean_ratio": 0.883
+   },
+   "per_pass_norms": {
+    "session": "E15-followup",
+    "order1": {
+     "ratio": 0.992,
+     "ci95": [
+      0.988,
+      0.995
+     ],
+     "ms": [
+      132.6,
+      133.8
+     ],
+     "board_energy_ratio": 1.007
+    },
+    "order2": {
+     "ratio": 0.991,
+     "ci95": [
+      0.988,
+      0.994
+     ],
+     "ms": [
+      131.5,
+      132.7
+     ],
+     "board_energy_ratio": 1.014
+    },
+    "mean_ratio": 0.992
+   },
+   "per_pass_norms_folded": {
+    "session": "E17",
+    "order1": {
+     "ratio": 0.868,
+     "ci95": [
+      0.866,
+      0.87
+     ],
+     "ms": [
+      115.4,
+      133.0
+     ],
+     "board_energy_ratio": 0.885
+    },
+    "order2": {
+     "ratio": 0.867,
+     "ci95": [
+      0.865,
+      0.869
+     ],
+     "ms": [
+      115.9,
+      133.6
+     ],
+     "board_energy_ratio": 0.898
+    },
+    "mean_ratio": 0.867
+   },
+   "original_folded": {
+    "session": "E17",
+    "order1": {
+     "ratio": 0.872,
+     "ci95": [
+      0.87,
+      0.875
+     ],
+     "ms": [
+      116.0,
+      133.0
+     ],
+     "board_energy_ratio": 0.885
+    },
+    "order2": {
+     "ratio": 0.872,
+     "ci95": [
+      0.869,
+      0.873
+     ],
+     "ms": [
+      116.4,
+      133.6
+     ],
+     "board_energy_ratio": 0.885
+    },
+    "mean_ratio": 0.872
+   },
+   "pruned": {
+    "session": "E15",
+    "order1": {
+     "ratio": 0.623,
+     "ci95": [
+      0.62,
+      0.625
+     ],
+     "ms": [
+      83.2,
+      133.5
+     ],
+     "board_energy_ratio": 0.721
+    },
+    "order2": {
+     "ratio": 0.62,
+     "ci95": [
+      0.618,
+      0.622
+     ],
+     "ms": [
+      82.8,
+      133.6
+     ],
+     "board_energy_ratio": 0.711
+    },
+    "mean_ratio": 0.621
+   }
+  }
+ },
+ "per_pass_folded_vs_original_folded": {
+  "eager": [
+   {
+    "ratio": 1.016,
+    "ci95": [
+     1.012,
+     1.018
+    ],
+    "ms": [
+     246.3,
+     242.4
+    ],
+    "board_energy_ratio": 1.01
+   },
+   {
+    "ratio": 1.018,
+    "ci95": [
+     1.015,
+     1.02
+    ],
+    "ms": [
+     248.8,
+     244.4
+    ],
+    "board_energy_ratio": 0.992
+   }
+  ],
+  "compiled": [
+   {
+    "ratio": 0.995,
+    "ci95": [
+     0.992,
+     0.997
+    ],
+    "ms": [
+     115.4,
+     116.0
+    ],
+    "board_energy_ratio": 1.0
+   },
+   {
+    "ratio": 0.995,
+    "ci95": [
+     0.994,
+     0.997
+    ],
+    "ms": [
+     115.9,
+     116.4
+    ],
+    "board_energy_ratio": 1.015
+   }
+  ]
+ },
+ "eager_expert_ms": {
+  "E15/order1/unfolded/original-eager": {
+   "chunk_ms": 233.419,
+   "expert_ms": 129.31
+  },
+  "E15/order2/unfolded/original-eager": {
+   "chunk_ms": 235.012,
+   "expert_ms": 131.165
+  },
+  "E15/order1/unfolded/tied_norms-eager": {
+   "chunk_ms": 233.48,
+   "expert_ms": 130.153
+  },
+  "E15/order2/unfolded/tied_norms-eager": {
+   "chunk_ms": 232.409,
+   "expert_ms": 128.082
+  },
+  "E15/order1/unfolded/pruned-eager": {
+   "chunk_ms": 133.594,
+   "expert_ms": 31.057
+  },
+  "E15/order2/unfolded/pruned-eager": {
+   "chunk_ms": 134.314,
+   "expert_ms": 30.931
+  },
+  "E17/order1/unfolded/per_pass_norms-eager": {
+   "chunk_ms": 231.23,
+   "expert_ms": 127.255
+  },
+  "E17/order1/unfolded/original-eager": {
+   "chunk_ms": 228.42,
+   "expert_ms": 124.897
+  },
+  "E17/order1/folded/per_pass_norms-eager": {
+   "chunk_ms": 246.291,
+   "expert_ms": 142.515
+  },
+  "E17/order1/folded/original-eager": {
+   "chunk_ms": 242.387,
+   "expert_ms": 138.566
+  },
+  "E17/order2/unfolded/per_pass_norms-eager": {
+   "chunk_ms": 231.39,
+   "expert_ms": 127.223
+  },
+  "E17/order2/unfolded/original-eager": {
+   "chunk_ms": 228.96,
+   "expert_ms": 124.622
+  },
+  "E17/order2/folded/per_pass_norms-eager": {
+   "chunk_ms": 248.779,
+   "expert_ms": 145.12
+  },
+  "E17/order2/folded/original-eager": {
+   "chunk_ms": 244.38,
+   "expert_ms": 140.44
+  }
+ },
+ "storage_gb": {
+  "original": {
+   "whole_model": 7.473,
+   "expert_without_lm_head": 1.089,
+   "source": "measured (parameter count)"
+  },
+  "original folded": {
+   "whole_model": 7.007,
+   "expert_without_lm_head": 0.623,
+   "source": "measured (parameter count; peak GPU memory fell by 459.3 MB)"
+  },
+  "per_pass_norms": {
+   "whole_model": 6.954,
+   "expert_without_lm_head": 0.57,
+   "source": "measured (parameter count)"
+  },
+  "per_pass_norms folded": {
+   "whole_model": 6.488,
+   "expert_without_lm_head": 0.104,
+   "source": "measured (parameter count; not freed in these runs)"
+  },
+  "tied_norms": {
+   "whole_model": 6.576,
+   "expert_without_lm_head": 0.192,
+   "source": "whole model measured; expert = original expert minus the whole-model difference"
+  },
+  "pruned": {
+   "whole_model": 6.576,
+   "expert_without_lm_head": 0.192,
+   "source": "whole model measured; expert = original expert minus the whole-model difference"
+  }
+ },
+ "equivalence": [
+  {
+   "comparison": "compiled vs eager",
+   "model": "original",
+   "r": "0.0230",
+   "max_abs": "0.12046",
+   "call": "same computation"
+  },
+  {
+   "comparison": "compiled vs eager",
+   "model": "tied_norms",
+   "r": "0.0138",
+   "max_abs": "0.00942",
+   "call": "same computation"
+  },
+  {
+   "comparison": "compiled vs eager",
+   "model": "pruned",
+   "r": "0.0169",
+   "max_abs": "0.03007",
+   "call": "same computation"
+  },
+  {
+   "comparison": "compiled vs eager",
+   "model": "per_pass_norms",
+   "r": "0.0117",
+   "max_abs": "0.00735",
+   "call": "same computation"
+  },
+  {
+   "comparison": "folded eager vs unfolded eager",
+   "model": "original",
+   "r": "0.0042",
+   "max_abs": "0.00371",
+   "call": "same computation"
+  },
+  {
+   "comparison": "folded compiled vs unfolded eager",
+   "model": "original",
+   "r": "0.0136",
+   "max_abs": "0.02044",
+   "call": "same computation"
+  },
+  {
+   "comparison": "folded eager vs unfolded eager",
+   "model": "per_pass_norms",
+   "r": "0.0044",
+   "max_abs": "0.00244",
+   "call": "same computation"
+  },
+  {
+   "comparison": "folded compiled vs unfolded eager",
+   "model": "per_pass_norms",
+   "r": "0.0119",
+   "max_abs": "0.00908",
+   "call": "same computation"
+  }
+ ]
+}

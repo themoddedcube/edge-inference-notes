@@ -22,7 +22,7 @@ series below asks that of one way of cutting them.
 |---|---|---|
 | Baselines | [Thor's roofline, measured](baselines/thor-roofline.md) | DRAM and L2 bandwidth, GEMM throughput, and the ridge points they imply, against the spec |
 | π0.5 at 4 bits | [Why round a robot model's numbers, and how to tell if it hurt](quantization/pi05-4bit-prologue.md) | Can π0.5 run with its weights and activations in 4 bits without the robot noticing? Three parts so far, a fourth in progress |
-| Shrinking π0.5's action expert | [Why make a robot's brain smaller, and two ways to do it](compression/pi05-shrinking-expert-prologue.md) | Pruning layers or looping them: which keeps the robot succeeding, and what it costs. Parts 1 and 2 out |
+| Shrinking π0.5's action expert | [Why make a robot's brain smaller, and two ways to do it](compression/pi05-shrinking-expert-prologue.md) | Pruning layers or looping them: which keeps the robot succeeding, and what it costs. Parts 1 to 3 out |
 
 </div>
 

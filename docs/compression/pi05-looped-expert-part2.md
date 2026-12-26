@@ -4,7 +4,7 @@
     [Prologue: why and how](pi05-shrinking-expert-prologue.md) ·
     [Part 1: sharing layers vs dropping them](pi05-loop-vs-prune.md) ·
     **Part 2: closing the gap to the full expert** ·
-    Part 3: what looping costs in compute on the Thor (upcoming)
+    [Part 3: what looping costs on the Thor](pi05-looped-expert-thor-cost.md)
 
 [Part 1](pi05-loop-vs-prune.md) cut π0.5's action expert to one sixth of its weights in two ways and found that
 looping, which keeps 3 blocks and runs each 6 times, kept the robot succeeding more often than pruning, which keeps

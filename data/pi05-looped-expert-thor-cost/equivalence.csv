@@ -1,0 +1,9 @@
+comparison,model,r,max_abs,call
+compiled vs eager,original,0.0230,0.12046,same computation
+compiled vs eager,tied_norms,0.0138,0.00942,same computation
+compiled vs eager,pruned,0.0169,0.03007,same computation
+compiled vs eager,per_pass_norms,0.0117,0.00735,same computation
+folded eager vs unfolded eager,original,0.0042,0.00371,same computation
+folded compiled vs unfolded eager,original,0.0136,0.02044,same computation
+folded eager vs unfolded eager,per_pass_norms,0.0044,0.00244,same computation
+folded compiled vs unfolded eager,per_pass_norms,0.0119,0.00908,same computation

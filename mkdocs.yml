@@ -65,3 +65,4 @@ nav:
       - "Prologue: why and how": compression/pi05-shrinking-expert-prologue.md
       - "Part 1: sharing layers vs dropping them": compression/pi05-loop-vs-prune.md
       - "Part 2: closing the gap to the full expert": compression/pi05-looped-expert-part2.md
+      - "Part 3: what looping costs on the Thor": compression/pi05-looped-expert-thor-cost.md

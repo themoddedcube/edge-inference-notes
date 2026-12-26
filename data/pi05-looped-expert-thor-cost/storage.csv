@@ -1,0 +1,7 @@
+model,norms_folded,model_param_bytes,expert_param_bytes,expert_lm_head_bytes,folded_table_bytes,source
+original,0,7472956256,1615523840,526647296,,measured (parameter count)
+original,1,7006933856,1149501440,526647296,6062080,measured (parameter count; peak GPU memory fell by 459.3 MB)
+per_pass_norms,0,6953911136,1096478720,526647296,,measured (parameter count)
+per_pass_norms,1,6487888736,630456320,526647296,6062080,measured (parameter count; not freed in these runs)
+tied_norms,0,6576055136,718622720,526647296,,whole model measured; expert = original expert minus the whole-model difference
+pruned,0,6576055136,718622720,526647296,,whole model measured; expert = original expert minus the whole-model difference
