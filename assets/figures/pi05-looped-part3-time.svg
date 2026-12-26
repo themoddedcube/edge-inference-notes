@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 688" width="1000" height="688" font-family="Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1000" height="688" fill="#ffffff"/>
+<rect x="3.0" y="15.0" width="18.0" height="18.0" rx="4" fill="#6250d6"/>
+<text x="31.0" y="24.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="start" dominant-baseline="central">Looped</text>
+<rect x="120.6" y="15.0" width="18.0" height="18.0" rx="4" fill="#0e9aa7"/>
+<text x="148.6" y="24.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="start" dominant-baseline="central">Norms folded into tables</text>
+<rect x="411.0" y="15.0" width="18.0" height="18.0" rx="4" fill="#475569"/>
+<text x="439.0" y="24.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="start" dominant-baseline="central">Pruned</text>
+<line x1="290.0" y1="70.0" x2="290.0" y2="608.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="290.0" y="630.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0.5</text>
+<line x1="383.8" y1="70.0" x2="383.8" y2="608.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="383.8" y="630.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0.6</text>
+<line x1="477.7" y1="70.0" x2="477.7" y2="608.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="477.7" y="630.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0.7</text>
+<line x1="571.5" y1="70.0" x2="571.5" y2="608.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="571.5" y="630.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0.8</text>
+<line x1="665.4" y1="70.0" x2="665.4" y2="608.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="665.4" y="630.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0.9</text>
+<line x1="759.2" y1="70.0" x2="759.2" y2="608.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="759.2" y="630.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">1.0</text>
+<line x1="853.1" y1="70.0" x2="853.1" y2="608.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="853.1" y="630.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">1.1</text>
+<line x1="759.2" y1="70.0" x2="759.2" y2="608.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="759.2" y="56.0" font-size="15" fill="#0f172a" font-weight="400" text-anchor="middle" dominant-baseline="central">Original</text>
+<text x="3.0" y="92.0" font-size="17" fill="#64748b" font-weight="700" text-anchor="start" dominant-baseline="central">Eager (no torch.compile)</text>
+<text x="270.0" y="126.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Looped, tied norms</text>
+<circle cx="753.6" cy="126.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="739.6" y="126.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">0.99</text>
+<text x="270.0" y="172.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Looped, per-pass norms</text>
+<circle cx="769.6" cy="172.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="783.6" y="172.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">1.01</text>
+<text x="270.0" y="218.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Per-pass norms, folded</text>
+<circle cx="837.1" cy="218.0" r="7.5" fill="#0e9aa7" stroke="#ffffff" stroke-width="2"/>
+<text x="851.1" y="218.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">1.08</text>
+<text x="270.0" y="264.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Original, folded</text>
+<circle cx="819.3" cy="264.0" r="7.5" fill="#0e9aa7" stroke="#ffffff" stroke-width="2"/>
+<text x="833.3" y="264.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">1.06</text>
+<text x="270.0" y="310.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Pruned</text>
+<circle cx="357.6" cy="310.0" r="7.5" fill="#475569" stroke="#ffffff" stroke-width="2"/>
+<text x="371.6" y="310.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">0.57</text>
+<text x="3.0" y="362.0" font-size="17" fill="#64748b" font-weight="700" text-anchor="start" dominant-baseline="central">Compiled (torch.compile)</text>
+<text x="270.0" y="396.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Looped, tied norms</text>
+<circle cx="649.4" cy="396.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="663.4" y="396.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">0.88</text>
+<text x="270.0" y="442.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Looped, per-pass norms</text>
+<circle cx="751.7" cy="442.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="737.7" y="442.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">0.99</text>
+<text x="270.0" y="488.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Per-pass norms, folded</text>
+<circle cx="634.4" cy="488.0" r="7.5" fill="#0e9aa7" stroke="#ffffff" stroke-width="2"/>
+<text x="648.4" y="488.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">0.87</text>
+<text x="270.0" y="534.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Original, folded</text>
+<circle cx="639.1" cy="534.0" r="7.5" fill="#0e9aa7" stroke="#ffffff" stroke-width="2"/>
+<text x="653.1" y="534.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">0.87</text>
+<text x="270.0" y="580.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Pruned</text>
+<circle cx="403.6" cy="580.0" r="7.5" fill="#475569" stroke="#ffffff" stroke-width="2"/>
+<text x="417.6" y="580.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">0.62</text>
+<text x="595.0" y="664.0" font-size="16" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">Time per action chunk / the original expert's (left is faster)</text>
+</svg>

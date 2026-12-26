@@ -1,0 +1,1111 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Measured notes on robot-model inference on edge hardware">
+      
+      
+      
+        <link rel="canonical" href="https://themoddedcube.github.io/edge-inference-notes/quantization/pi05-w4a4-harder-tasks/">
+      
+      
+        <link rel="prev" href="../pi05-weight-quant/">
+      
+      
+        <link rel="next" href="../pi05-action-noise/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Part 2: activations and harder tasks - Edge Inference Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-bit-05-part-2-activations-too-and-tasks-it-can-fail" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Edge Inference Notes" class="md-header__button md-logo" aria-label="Edge Inference Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Edge Inference Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 2: activations and harder tasks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/themoddedcube/edge-inference-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    themoddedcube/edge-inference-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Edge Inference Notes" class="md-nav__button md-logo" aria-label="Edge Inference Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Edge Inference Notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/themoddedcube/edge-inference-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    themoddedcube/edge-inference-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Baselines
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Baselines
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../baselines/thor-roofline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thor's roofline, measured
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Series: π0.5 at 4 bits
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Series: π0.5 at 4 bits
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pi05-4bit-prologue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prologue: why and how
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pi05-weight-quant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 1: 4-bit weights
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Part 2: activations and harder tasks
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 2: activations and harder tasks
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#foreword" class="md-nav__link">
+    <span class="md-ellipsis">
+      Foreword
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-was-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. What was tested
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-no-format-differs-from-bf16-on-either-benchmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. No format differs from BF16 on either benchmark
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-why-the-harder-task-intervals-stay-wide" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Why the harder-task intervals stay wide
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-this-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. What this does not show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-it-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. What it means
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Data and code
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pi05-action-noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 3: 4-bit error vs the model's own noise
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pi05-nvfp4-vs-mxfp4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 4: NVFP4 or MXFP4 on 1,200 perturbed tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Series: Shrinking π0.5's action expert
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Series: Shrinking π0.5's action expert
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compression/pi05-shrinking-expert-prologue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prologue: why and how
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compression/pi05-loop-vs-prune/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 1: sharing layers vs dropping them
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compression/pi05-looped-expert-part2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 2: closing the gap to the full expert
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compression/pi05-looped-expert-thor-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 3: what looping costs on the Thor
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#foreword" class="md-nav__link">
+    <span class="md-ellipsis">
+      Foreword
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-was-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. What was tested
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-no-format-differs-from-bf16-on-either-benchmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. No format differs from BF16 on either benchmark
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-why-the-harder-task-intervals-stay-wide" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Why the harder-task intervals stay wide
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-this-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. What this does not show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-it-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. What it means
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Data and code
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="4-bit-05-part-2-activations-too-and-tasks-it-can-fail">4-bit π0.5, part 2: activations too, and tasks it can fail</h1>
+<div class="admonition abstract">
+<p class="admonition-title">Series: π0.5 at 4 bits</p>
+<p><a href="../pi05-4bit-prologue/">Prologue: why and how</a> · <a href="../pi05-weight-quant/">Part 1: 4-bit weights</a> · <strong>Part 2: activations and harder tasks</strong> ·
+<a href="../pi05-action-noise/">Part 3: 4-bit error vs the model's own noise</a> ·
+<a href="../pi05-nvfp4-vs-mxfp4/">Part 4: NVFP4 or MXFP4 on 1,200 perturbed tasks</a></p>
+</div>
+<h2 id="foreword">Foreword</h2>
+<p><a href="../pi05-weight-quant/">Part 1</a> rounded π0.5's weights to 4 bits and found no loss that LIBERO
+could detect, but it left the activations at BF16 and ran on suites where π0.5 almost never
+fails. This part closes both gaps. With weights and activations both at 4 bits, in the two
+common block-scaled formats, π0.5 still succeeds 96.5 to 98.0% of the time on LIBERO's
+standard suites against 97.0% for BF16, which is no more than a reseeded BF16 run moves. On 14
+harder tasks where BF16 itself fails 4 times in 10, NVFP4 succeeds 59.8% and rotated MXFP4
+57.8%, against 58.9% for BF16. No format is distinguishable from BF16, but on the harder tasks
+the data still allow a loss of 4 to 9 points.</p>
+<h2 id="1-what-was-tested">1. What was tested</h2>
+<p>The setup is Part 1's: π0.5 (<code>pi05_libero</code>, openpi's PyTorch checkpoint), served by openpi's
+own policy server and evaluated by its unmodified LIBERO client. What changes is that every
+linear layer now rounds its input activations to 4 bits as well as its weights (W4A4), then
+multiplies with FP32 accumulation. Norms, embeddings and the attention score computations stay
+in BF16. This simulates the number formats exactly; it is not a deployed FP4 kernel.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Elements</th>
+<th>Block</th>
+<th>Block scale</th>
+<th>Activation tensor scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVFP4, dynamic</td>
+<td>E2M1</td>
+<td>16</td>
+<td>E4M3</td>
+<td>recomputed on every call</td>
+</tr>
+<tr>
+<td>NVFP4, static</td>
+<td>E2M1</td>
+<td>16</td>
+<td>E4M3</td>
+<td>fixed, calibrated offline</td>
+</tr>
+<tr>
+<td>MXFP4</td>
+<td>E2M1</td>
+<td>32</td>
+<td>power of two</td>
+<td>none</td>
+</tr>
+<tr>
+<td>MXFP4, rotated</td>
+<td>E2M1</td>
+<td>32</td>
+<td>power of two</td>
+<td>none, after a random-sign Hadamard transform</td>
+</tr>
+</tbody>
+</table>
+<p>The rotation in the last row mixes each block's values before rounding, so a single large value
+no longer forces a coarse scale on its neighbours. The matching transform on the other operand
+undoes it exactly, so only the rounding error changes.</p>
+<p>Two benchmarks follow. The first is LIBERO's four standard suites, 10 tasks each at 10 trials,
+400 episodes per format. The second is 14 tasks from LIBERO-90, which this checkpoint was not
+fine-tuned on, chosen because BF16 solved 2 to 4 of 5 screening trials on each; every format
+then ran 45 fresh trials per task, 630 episodes. All formats see the same tasks and initial
+states, so they are compared episode by episode. On the harder tasks the format's effect varies
+from task to task, so their intervals resample whole tasks rather than episodes, which makes
+them about twice as wide and more honest.</p>
+<h2 id="2-no-format-differs-from-bf16-on-either-benchmark">2. No format differs from BF16 on either benchmark</h2>
+<figure>
+<p><img alt="Drop in success vs BF16 for each 4-bit format, on LIBERO's standard suites and on 14 harder LIBERO-90 tasks" src="../../assets/figures/pi05-w4a4-drop.svg" />
+  </p>
+<figcaption>Figure 1. Every interval crosses BF16's line, on both benchmarks. On the harder
+  tasks the intervals are wide enough to hide a loss of 4 to 9 points.</figcaption>
+</figure>
+<p>Each dot is one format's drop in success against BF16, and its bar the 95% interval; left of
+the dashed line is better than BF16, right is worse. On the standard suites every format lands
+within a point of BF16, including plain MXFP4, whose action error measured offline is about
+three times NVFP4's. The best yardstick is BF16 itself: rerunning it with a different random
+seed moved its success by 0.75 points, with 19 episodes changing outcome. The 4-bit formats move
+by about the same, so at this resolution NVFP4 with 4-bit activations cannot be told apart from
+a reseeded BF16 run. With BF16 at 97%, though, these runs can only rule out drops larger than
+2 to 3 points.</p>
+<p>The harder tasks give a loss room to show, and none does: NVFP4 lands 0.95 points above BF16
+and rotated MXFP4 1.1 points below. But the intervals stretch much further than on the standard
+suites. At 95% confidence rotated MXFP4 could be as much as 9 points worse than BF16, and NVFP4
+4.4 points worse, so whether the two formats are within 5 points of each other is still open.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Standard suites</th>
+<th>Drop (95% CI)</th>
+<th>Harder tasks</th>
+<th>Drop (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF16</td>
+<td>97.00%</td>
+<td>-</td>
+<td>58.9%</td>
+<td>-</td>
+</tr>
+<tr>
+<td>NVFP4, dynamic</td>
+<td>97.75%</td>
+<td>−0.75 (−2.75 to +1.25)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>NVFP4, static</td>
+<td>98.00%</td>
+<td>−1.00 (−2.75 to +0.75)</td>
+<td>59.8%</td>
+<td>−0.95 (−6.2 to +4.4)</td>
+</tr>
+<tr>
+<td>MXFP4, rotated</td>
+<td>97.75%</td>
+<td>−0.75 (−2.50 to +0.75)</td>
+<td>57.8%</td>
+<td>+1.11 (−6.5 to +9.1)</td>
+</tr>
+<tr>
+<td>MXFP4</td>
+<td>96.50%</td>
+<td>+0.50 (−1.75 to +2.75)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-why-the-harder-task-intervals-stay-wide">3. Why the harder-task intervals stay wide</h2>
+<p>On average the formats tie, but task by task they do not. Rotated MXFP4 swings individual tasks
+by 10 to 30 points in either direction, more than sampling alone explains: on "put the black
+bowl on the plate" it succeeded 18 times in 45, against 29 for BF16 and 32 for NVFP4, while on
+"pick up the black bowl on the left and put it in the tray" it succeeded 30 times against 23 for
+both. NVFP4 shows no such task-level effect. This pattern was found after the fact, so it is a
+lead rather than a result, but it explains the width of the intervals: when a format helps some
+tasks and hurts others, the answer depends on which tasks you happen to test.</p>
+<p>That also means more trials would not help. The uncertainty comes from having only 14 tasks,
+not from too few episodes per task. A test that could decide whether the formats are within 5
+points of each other needs roughly 100 or more tasks of this difficulty, and LIBERO-90 has only
+14 of them for this checkpoint.</p>
+<h2 id="4-what-this-does-not-show">4. What this does not show</h2>
+<p>The formats are simulated: the rounding follows each format's definition with FP32
+accumulation, and was not compared bit for bit against a native FP4 matrix multiply, whose
+accumulation may differ. NVFP4's static scale was calibrated on the same 14 harder tasks, a
+small advantage that MXFP4, which needs no calibration, did not get. "Not fine-tuned on" is not
+"unseen": LIBERO-90 shares scenes and objects with the suites π0.5 was fine-tuned on. Other
+4-bit recipes can fail outright; one published benchmark (VLAQuantBench, arXiv 2609.25376)
+reports 0% success for π0.5 with INT4 weights and activations using per-token scales, so these
+results cover block-scaled FP4 only. And everything here is one seed in one simulator, with no
+physical robot.</p>
+<h2 id="5-what-it-means">5. What it means</h2>
+<p><strong>Block-scaled 4-bit holds up beyond the weights.</strong> With activations at 4 bits as well, π0.5
+keeps its LIBERO success on the standard suites and shows no detectable loss on tasks where it
+often fails.</p>
+<p><strong>No detectable drop is not the same as no drop.</strong> The standard suites leave room for a loss of
+2 to 3 points and the harder tasks for several more. Separating the formats needs many more
+mid-difficulty tasks, or a real robot.</p>
+<p><strong>Next: why success barely moves.</strong> Measured offline, 4-bit changes π0.5's actions by amounts
+that look large, yet success does not follow. π0.5 samples every action from random noise, so
+two BF16 runs on the same input already disagree. Part 3 measures how 4-bit error compares with
+that built-in variation, and whether 4-bit shifts the actions in a consistent direction.</p>
+<h2 id="data-and-code">Data and code</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-episode results, one line per episode in LIBERO's fixed order</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/tree/main/data/pi05-w4a4"><code>data/pi05-w4a4/</code></a></td>
+</tr>
+<tr>
+<td>4-bit format simulation (NVFP4, MXFP4, rotation)</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/code/fp4_simulation.py"><code>code/fp4_simulation.py</code></a></td>
+</tr>
+<tr>
+<td>Intervals and figure</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_w4a4_figures.py"><code>code/pi05_w4a4_figures.py</code></a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "navigation.expand", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
