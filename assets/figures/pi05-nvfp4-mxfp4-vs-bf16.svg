@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 214" width="1000" height="214" font-family="Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1000" height="214" fill="#ffffff"/>
+<line x1="290.0" y1="40.0" x2="290.0" y2="144.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="290.0" y="166.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-6</text>
+<line x1="391.7" y1="40.0" x2="391.7" y2="144.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="391.7" y="166.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-4</text>
+<line x1="493.3" y1="40.0" x2="493.3" y2="144.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="493.3" y="166.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-2</text>
+<line x1="595.0" y1="40.0" x2="595.0" y2="144.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="595.0" y="166.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0</text>
+<line x1="696.7" y1="40.0" x2="696.7" y2="144.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="696.7" y="166.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+2</text>
+<line x1="798.3" y1="40.0" x2="798.3" y2="144.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="798.3" y="166.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+4</text>
+<line x1="900.0" y1="40.0" x2="900.0" y2="144.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="900.0" y="166.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+6</text>
+<line x1="595.0" y1="40.0" x2="595.0" y2="144.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="595.0" y="26.0" font-size="15" fill="#0f172a" font-weight="400" text-anchor="middle" dominant-baseline="central">BF16 (85.5%)</text>
+<text x="270.0" y="66.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">NVFP4</text>
+<rect x="493.3" y="59.0" width="267.9" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="624.5" cy="66.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="773.2" y="66.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">+0.58</text>
+<text x="270.0" y="118.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">MXFP4, rotated</text>
+<rect x="402.3" y="111.0" width="279.6" height="14.0" rx="7.0" fill="#0e9aa7" fill-opacity="0.28"/>
+<circle cx="544.2" cy="118.0" r="7.5" fill="#0e9aa7" stroke="#ffffff" stroke-width="2"/>
+<text x="693.9" y="118.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">-1.00</text>
+<text x="595.0" y="198.0" font-size="16" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">Change in success vs BF16, points (left is worse)</text>
+</svg>

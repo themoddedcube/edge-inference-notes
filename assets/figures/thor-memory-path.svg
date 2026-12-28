@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 160" width="1000" height="160" font-family="Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1000" height="160" fill="#ffffff"/>
+<rect x="3.0" y="25.0" width="250.0" height="110.0" rx="14" fill="#6250d6" fill-opacity="0.12"/>
+<rect x="3.0" y="25.0" width="250.0" height="110.0" rx="14" fill="none" stroke="#6250d6" stroke-width="2.5"/>
+<text x="128.0" y="66.0" font-size="22" fill="#0f172a" font-weight="700" text-anchor="middle" dominant-baseline="central">DRAM</text>
+<text x="128.0" y="96.0" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">128 GB LPDDR5X</text>
+<rect x="375.0" y="25.0" width="250.0" height="110.0" rx="14" fill="#eda100" fill-opacity="0.12"/>
+<rect x="375.0" y="25.0" width="250.0" height="110.0" rx="14" fill="none" stroke="#eda100" stroke-width="2.5"/>
+<text x="500.0" y="66.0" font-size="22" fill="#0f172a" font-weight="700" text-anchor="middle" dominant-baseline="central">L2 cache</text>
+<text x="500.0" y="96.0" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">32 MiB, shared</text>
+<rect x="747.0" y="25.0" width="250.0" height="110.0" rx="14" fill="#e87ba4" fill-opacity="0.12"/>
+<rect x="747.0" y="25.0" width="250.0" height="110.0" rx="14" fill="none" stroke="#e87ba4" stroke-width="2.5"/>
+<text x="872.0" y="66.0" font-size="22" fill="#0f172a" font-weight="700" text-anchor="middle" dominant-baseline="central">20 SMs</text>
+<text x="872.0" y="96.0" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">Tensor Cores</text>
+<line x1="265.0" y1="80.0" x2="357.0" y2="80.0" stroke="#6250d6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M365.0,80.0 L353.0,74.0 L353.0,86.0 Z" fill="#6250d6"/>
+<text x="315.0" y="60.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="middle" dominant-baseline="central">242 GB/s</text>
+<text x="315.0" y="102.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">spec 273</text>
+<line x1="637.0" y1="80.0" x2="729.0" y2="80.0" stroke="#eda100" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M737.0,80.0 L725.0,74.0 L725.0,86.0 Z" fill="#eda100"/>
+<text x="687.0" y="60.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="middle" dominant-baseline="central">1,606 GB/s</text>
+<text x="687.0" y="102.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">6.6x DRAM</text>
+</svg>

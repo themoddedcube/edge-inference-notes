@@ -1,0 +1,1129 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Measured notes on robot-model inference on edge hardware">
+      
+      
+      
+        <link rel="canonical" href="https://themoddedcube.github.io/edge-inference-notes/compression/pi05-looped-expert-part2/">
+      
+      
+        <link rel="prev" href="../pi05-loop-vs-prune/">
+      
+      
+        <link rel="next" href="../pi05-looped-expert-thor-cost/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Part 2: closing the gap to the full expert - Edge Inference Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#shrinking-05s-action-expert-part-2-on-1200-perturbed-tasks-part-1s-looped-expert-fell-below-the-original" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Edge Inference Notes" class="md-header__button md-logo" aria-label="Edge Inference Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Edge Inference Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 2: closing the gap to the full expert
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/themoddedcube/edge-inference-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    themoddedcube/edge-inference-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Edge Inference Notes" class="md-nav__button md-logo" aria-label="Edge Inference Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Edge Inference Notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/themoddedcube/edge-inference-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    themoddedcube/edge-inference-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Baselines
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Baselines
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../baselines/thor-roofline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thor's roofline, measured
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Series: π0.5 at 4 bits
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Series: π0.5 at 4 bits
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantization/pi05-4bit-prologue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prologue: why and how
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantization/pi05-weight-quant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 1: 4-bit weights
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantization/pi05-w4a4-harder-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 2: activations and harder tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantization/pi05-action-noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 3: 4-bit error vs the model's own noise
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quantization/pi05-nvfp4-vs-mxfp4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 4: NVFP4 or MXFP4 on 1,200 perturbed tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Series: Shrinking π0.5's action expert
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Series: Shrinking π0.5's action expert
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pi05-shrinking-expert-prologue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prologue: why and how
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pi05-loop-vs-prune/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 1: sharing layers vs dropping them
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Part 2: closing the gap to the full expert
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 2: closing the gap to the full expert
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#foreword" class="md-nav__link">
+    <span class="md-ellipsis">
+      Foreword
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-three-looped-experts-one-sixth-of-the-weights-each" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Three looped experts, one sixth of the weights each
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-judged-on-tasks-none-of-them-were-trained-or-chosen-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Judged on tasks none of them were trained or chosen on
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tied-norms-fell-below-the-original-per-pass-norms-did-not-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Tied norms fell below the original; per-pass norms did not resolve
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-this-test-could-not-have-shown-a-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. This test could not have shown a match
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-this-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. What this does not show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-it-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. What it means
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Data and code
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pi05-looped-expert-thor-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Part 3: what looping costs on the Thor
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#foreword" class="md-nav__link">
+    <span class="md-ellipsis">
+      Foreword
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-three-looped-experts-one-sixth-of-the-weights-each" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Three looped experts, one sixth of the weights each
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-judged-on-tasks-none-of-them-were-trained-or-chosen-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Judged on tasks none of them were trained or chosen on
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tied-norms-fell-below-the-original-per-pass-norms-did-not-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Tied norms fell below the original; per-pass norms did not resolve
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-this-test-could-not-have-shown-a-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. This test could not have shown a match
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-this-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. What this does not show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-it-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. What it means
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Data and code
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="shrinking-05s-action-expert-part-2-on-1200-perturbed-tasks-part-1s-looped-expert-fell-below-the-original">Shrinking π0.5's action expert, part 2: on 1,200 perturbed tasks, Part 1's looped expert fell below the original</h1>
+<div class="admonition abstract">
+<p class="admonition-title">Series: Shrinking π0.5's action expert</p>
+<p><a href="../pi05-shrinking-expert-prologue/">Prologue: why and how</a> ·
+<a href="../pi05-loop-vs-prune/">Part 1: sharing layers vs dropping them</a> ·
+<strong>Part 2: closing the gap to the full expert</strong> ·
+<a href="../pi05-looped-expert-thor-cost/">Part 3: what looping costs on the Thor</a></p>
+</div>
+<p><a href="../pi05-loop-vs-prune/">Part 1</a> cut π0.5's action expert to one sixth of its weights in two ways and found that
+looping, which keeps 3 blocks and runs each 6 times, kept the robot succeeding more often than pruning, which keeps
+3 of the 18 layers. It left open whether a looped expert can match the original. This part judges three looped
+experts against the original on harder tasks than Part 1's.</p>
+<h2 id="foreword">Foreword</h2>
+<p>We tested three looped experts against the original on 1,200 perturbed LIBERO-Plus tasks, with a decision rule
+fixed in advance. Part 1's looped expert, which ties each block's norms across its 6 passes, succeeded 4.4 points
+less often than the original (95% interval −7.4 to −1.6), and each of its two training runs is below the original
+on its own. A looped expert with its own norms on every pass was 1.0 point below (−3.9 to +1.8): closer, but this
+test could neither call it a match nor call it worse. Adding small per-pass adapters showed no benefit. This post
+covers the three designs, the test, and why 1,200 tasks were not enough to show a match.</p>
+<h2 id="1-three-looped-experts-one-sixth-of-the-weights-each">1. Three looped experts, one sixth of the weights each</h2>
+<p>All three keep 3 blocks of the original expert's 18 layers and run each 6 times, so they store 51.9M of the
+original's 311.4M attention and MLP weights. They differ in what each pass is allowed to keep for itself.</p>
+<table>
+<thead>
+<tr>
+<th>Looped expert</th>
+<th>Adaptive norms</th>
+<th>Per-pass adapters</th>
+<th>Trainable in distillation</th>
+<th>Training runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tied norms (Part 1's)</td>
+<td>one set per block, shared by its 6 passes</td>
+<td>none</td>
+<td>70.8M</td>
+<td>2 (seeds 0 and 1)</td>
+</tr>
+<tr>
+<td>Per-pass norms</td>
+<td>one set per pass, 18 in all</td>
+<td>none</td>
+<td>about 165M</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Per-pass norms + adapters</td>
+<td>one set per pass</td>
+<td>LoRA rank 64 on attention</td>
+<td>175.3M</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>π0.5's expert layers have adaptive norms: small projections that turn the denoising step into a scale and shift for
+each layer. Tying them means a block behaves the same way on all 6 of its passes, except for which layer of the
+vision-language model (VLM) it reads. Giving each pass its own norms lets the passes differ, at the cost of more
+trainable weights: the norm projections are large, about 3.1M weights each. All three were distilled from the
+original expert the same way as in Part 1: VLM frozen, 5,000 steps, the public LIBERO demonstrations.</p>
+<h2 id="2-judged-on-tasks-none-of-them-were-trained-or-chosen-on">2. Judged on tasks none of them were trained or chosen on</h2>
+<p>Part 1's tasks came from LIBERO's own scenes. Here we used the 1,200 <a href="https://arxiv.org/abs/2510.13626">LIBERO-Plus</a>
+tasks from the <a href="../../quantization/pi05-nvfp4-vs-mxfp4/">4-bit series, part 4</a>: perturbed versions of LIBERO's 40
+standard tasks, with the camera moved, the lighting or table texture changed, the objects rearranged, the robot
+started elsewhere, the camera image made noisy, or the instruction reworded. Each task ran once per model, with the
+same client, order, and random noise. The original expert's episodes are the BF16 run from that series.</p>
+<p>The decision rule was fixed in advance. For each looped expert, take its success minus the original's over all
+1,200 tasks, with a bootstrap that resamples the 40 original tasks and then the perturbed tasks within each. Call
+it a match if the 90% interval lies within 3 points either side of zero. Call it below the original if the 95%
+interval lies entirely below zero. For Part 1's design, average its two seeds.</p>
+<h2 id="3-tied-norms-fell-below-the-original-per-pass-norms-did-not-resolve">3. Tied norms fell below the original; per-pass norms did not resolve</h2>
+<figure>
+<p><img alt="Each looped expert's change in success against the original on 1,200 perturbed tasks" src="../../assets/figures/pi05-looped-part2-vs-original.svg" />
+  </p>
+<figcaption>Figure 1. Part 1's design, with tied norms, is clearly below the original. The two with per-pass
+  norms are closer, but their intervals reach both below and above the 3-point band.</figcaption>
+</figure>
+<p>Each row is one looped expert: the dot is its success minus the original's, the band its 95% interval, and the
+shaded strip the 3 points either side of zero within which a match could be called. Left of the dashed line is
+worse than the original.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Success (1,200 tasks)</th>
+<th>Minus the original, points</th>
+<th>95% interval</th>
+<th>Call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original expert</td>
+<td>85.50%</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Per-pass norms</td>
+<td>84.50%</td>
+<td>−1.00</td>
+<td>−3.89 to +1.82</td>
+<td>not resolved</td>
+</tr>
+<tr>
+<td>Per-pass norms + adapters</td>
+<td>83.17%</td>
+<td>−2.33</td>
+<td>−5.55 to +0.73</td>
+<td>not resolved</td>
+</tr>
+<tr>
+<td>Tied norms, seed 0</td>
+<td>81.75%</td>
+<td>−3.75</td>
+<td>−7.04 to −0.52</td>
+<td>below</td>
+</tr>
+<tr>
+<td>Tied norms, seed 1</td>
+<td>80.42%</td>
+<td>−5.08</td>
+<td>−8.47 to −1.82</td>
+<td>below</td>
+</tr>
+<tr>
+<td>Tied norms, mean of seeds</td>
+<td>81.08%</td>
+<td>−4.42</td>
+<td>−7.36 to −1.61</td>
+<td>below</td>
+</tr>
+</tbody>
+</table>
+<p>On Part 1's tasks, the tied-norm expert was 1.4 to 3.5 points below the original, with intervals that just reached
+zero. On these harder tasks it is 4.4 points below, and each of its two training runs is below on its own. The
+expert with per-pass norms was 1.0 point below the original, but its interval runs from 3.9 below to 1.8 above, so
+it neither matched nor fell below. Adapters showed no benefit: that expert scored 1.3 points below the
+per-pass-norms one (−3.9 to +1.1), from a different training run.</p>
+<h2 id="4-this-test-could-not-have-shown-a-match">4. This test could not have shown a match</h2>
+<p>With 1,200 tasks and the spread we measured, a "match" call needed an observed gap within about 0.6 points of zero,
+and even a student exactly as good as the original would have earned one only about a third of the time. If the
+true gap is 1 point, showing a match would take roughly 1,700 tasks per model for an even chance and 3,900 for a
+good one. We did not run them.</p>
+<p>Two more checks change the picture slightly but not the conclusion. Forty-four of the lighting tasks replay another
+task's episode exactly, because the two render the same image. Without them, every gap widens by about 0.9 points:
+the per-pass-norms expert is 1.8 points below (−4.5 to +0.9), still not resolved, and the adapter expert becomes
+resolved as below (−3.2, −6.1 to −0.4). And per-pass norms against tied norms, one training run each, is +2.75
+points (0.00 to +5.67). That comparison is not clean: the per-pass expert trains 94M more weights, and on an earlier
+set of 14 LIBERO-90 tasks the same two checkpoints differed the other way (−2.7 points, −9.8 to +4.3).</p>
+<h2 id="5-what-this-does-not-show">5. What this does not show</h2>
+<p><strong>Whether the per-pass-norms expert matches the original.</strong> It is 1.0 point below, and 1,200 tasks could not
+separate that from either a match or a 3-point loss.</p>
+<p><strong>Training variation.</strong> The per-pass experts are one training run each, and every interval treats the trained
+checkpoints as fixed. Part 1's two tied-norm runs differed by 1.3 points here.</p>
+<p><strong>Why per-pass norms help, if they do.</strong> They come with 94M more trainable weights, and the two effects are not
+separated.</p>
+<p><strong>The pairing with the original.</strong> Its episodes come from a separate run with a different serving script. Both used
+the same tasks, order, and noise, but the students' runs did not log the images they received, so that every pair
+saw identical frames is inferred, not checked.</p>
+<p><strong>Compute.</strong> Nothing here measures time, memory or energy on the Thor; that is Part 3.</p>
+<p><strong>Simulation.</strong> Every success rate comes from LIBERO-Plus in simulation, with one π0.5 checkpoint and the students
+in BF16.</p>
+<h2 id="6-what-it-means">6. What it means</h2>
+<p><strong>Tying the norms costs success on hard tasks.</strong> Part 1's looped expert, the design that won against pruning, is
+clearly below the original once the tasks get harder, at both of its training runs.</p>
+<p><strong>Per-pass norms come closer, but closer is not a match.</strong> The per-pass-norms expert is 1.0 point below the
+original, and showing that it matches would take several times as many tasks.</p>
+<p><strong>Next: what the looped expert costs on the Thor.</strong> Part 3 times the looped experts against the original on the
+Thor, in memory, time per action chunk and energy, which decides whether the smaller expert is worth its extra
+passes.</p>
+<h2 id="data-and-code">Data and code</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every episode, 6,000 rows</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/data/pi05-looped-expert-part2/episodes.csv">episodes.csv</a></td>
+</tr>
+<tr>
+<td>Intervals, the dedup check, the figure</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_looped_expert_part2.py">pi05_looped_expert_part2.py</a></td>
+</tr>
+<tr>
+<td>The students (<code>loop3_r0</code>, <code>loop3_r64</code>, <code>loop3_r0_sn</code>)</td>
+<td><a href="https://github.com/themoddedcube/edge-inference-notes/blob/main/code/pi05_looped_expert.py">pi05_looped_expert.py</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "navigation.expand", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

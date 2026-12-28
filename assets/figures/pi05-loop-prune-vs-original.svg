@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 514" width="1000" height="514" font-family="Inter, -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1000" height="514" fill="#ffffff"/>
+<rect x="3.0" y="19.0" width="18.0" height="18.0" rx="4" fill="#6250d6"/>
+<text x="31.0" y="28.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="start" dominant-baseline="central">Looped</text>
+<rect x="120.6" y="19.0" width="18.0" height="18.0" rx="4" fill="#eda100"/>
+<text x="148.6" y="28.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="start" dominant-baseline="central">Pruned</text>
+<text x="3.0" y="74.0" font-size="19" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">LIBERO's four standard suites</text>
+<text x="3.0" y="98.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="start" dominant-baseline="central">Original expert 97.25%, 800 episodes per model</text>
+<line x1="290.0" y1="124.0" x2="290.0" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="336.9" y1="124.0" x2="336.9" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="383.8" y1="124.0" x2="383.8" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="430.8" y1="124.0" x2="430.8" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="477.7" y1="124.0" x2="477.7" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="524.6" y1="124.0" x2="524.6" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="571.5" y1="124.0" x2="571.5" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="618.5" y1="124.0" x2="618.5" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="665.4" y1="124.0" x2="665.4" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="712.3" y1="124.0" x2="712.3" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="759.2" y1="124.0" x2="759.2" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="806.2" y1="124.0" x2="806.2" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="853.1" y1="124.0" x2="853.1" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="900.0" y1="124.0" x2="900.0" y2="232.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<line x1="806.2" y1="124.0" x2="806.2" y2="232.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="806.2" y="110.0" font-size="15" fill="#0f172a" font-weight="400" text-anchor="middle" dominant-baseline="central">Original</text>
+<text x="270.0" y="154.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Looped</text>
+<rect x="729.9" y="147.0" width="89.4" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="772.4" cy="154.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="717.9" y="154.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">-1.44</text>
+<text x="270.0" y="206.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Pruned</text>
+<rect x="655.1" y="199.0" width="113.1" height="14.0" rx="7.0" fill="#eda100" fill-opacity="0.28"/>
+<circle cx="712.3" cy="206.0" r="7.5" fill="#eda100" stroke="#ffffff" stroke-width="2"/>
+<text x="643.1" y="206.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">-4.00</text>
+<text x="3.0" y="276.0" font-size="19" fill="#0f172a" font-weight="700" text-anchor="start" dominant-baseline="central">18 LIBERO-90 tasks</text>
+<text x="3.0" y="300.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="start" dominant-baseline="central">Original expert 90.14%, 720 episodes per model</text>
+<line x1="290.0" y1="326.0" x2="290.0" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="290.0" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-22</text>
+<line x1="336.9" y1="326.0" x2="336.9" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="336.9" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-20</text>
+<line x1="383.8" y1="326.0" x2="383.8" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="383.8" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-18</text>
+<line x1="430.8" y1="326.0" x2="430.8" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="430.8" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-16</text>
+<line x1="477.7" y1="326.0" x2="477.7" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="477.7" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-14</text>
+<line x1="524.6" y1="326.0" x2="524.6" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="524.6" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-12</text>
+<line x1="571.5" y1="326.0" x2="571.5" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="571.5" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-10</text>
+<line x1="618.5" y1="326.0" x2="618.5" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="618.5" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-8</text>
+<line x1="665.4" y1="326.0" x2="665.4" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="665.4" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-6</text>
+<line x1="712.3" y1="326.0" x2="712.3" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="712.3" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-4</text>
+<line x1="759.2" y1="326.0" x2="759.2" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="759.2" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">-2</text>
+<line x1="806.2" y1="326.0" x2="806.2" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="806.2" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">0</text>
+<line x1="853.1" y1="326.0" x2="853.1" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="853.1" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+2</text>
+<line x1="900.0" y1="326.0" x2="900.0" y2="434.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="900.0" y="456.0" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">+4</text>
+<line x1="806.2" y1="326.0" x2="806.2" y2="434.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="806.2" y="312.0" font-size="15" fill="#0f172a" font-weight="400" text-anchor="middle" dominant-baseline="central"></text>
+<text x="270.0" y="356.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Looped</text>
+<rect x="620.3" y="349.0" width="187.5" height="14.0" rx="7.0" fill="#6250d6" fill-opacity="0.28"/>
+<circle cx="723.1" cy="356.0" r="7.5" fill="#6250d6" stroke="#ffffff" stroke-width="2"/>
+<text x="608.3" y="356.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">-3.54</text>
+<text x="270.0" y="408.0" font-size="17" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">Pruned</text>
+<rect x="402.1" y="401.0" width="319.3" height="14.0" rx="7.0" fill="#eda100" fill-opacity="0.28"/>
+<circle cx="574.8" cy="408.0" r="7.5" fill="#eda100" stroke="#ffffff" stroke-width="2"/>
+<text x="390.1" y="408.0" font-size="18" fill="#0f172a" font-weight="700" text-anchor="end" dominant-baseline="central">-9.86</text>
+<text x="595.0" y="490.0" font-size="16" fill="#64748b" font-weight="400" text-anchor="middle" dominant-baseline="central">Change in success vs the original expert, points (left is worse)</text>
+</svg>
